@@ -24,8 +24,10 @@ def daily_pressure(df: pd.DataFrame) -> pd.DataFrame:
     return daily.round(3)
 
 
-def lot_window(df: pd.DataFrame, lot: str) -> tuple[pd.Timestamp, ...]:
-    """로트 하나가 처리된 시간 구간(시작, 끝)을 돌려준다."""
+def lot_window(
+    df: pd.DataFrame, lot: str
+) -> tuple[pd.Timestamp, pd.Timestamp]:
+    """로트 하나가 기록된 시간 구간(시작, 끝)을 돌려준다."""
     span = df.index[df["Lot_ID"] == lot]
     if span.empty:
         raise ValueError(f"존재하지 않는 Lot_ID: {lot}")
