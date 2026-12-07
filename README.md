@@ -288,6 +288,12 @@ OPENAI_API_KEY=sk-...
 | 2026-11-07 | ch03 | `ch03_01_module_pipeline.py`·`ch03_01_make_stale_json.py`·`ch03_03_make_v5_logs.py`·`ch03_03_parsing_engine.py`의 출력 경로를 저장소 루트 기준 상대 경로로 변경 |
 | 2026-11-07 | ch03/ax_frame.py | `COLUMNS` 목록을 한 줄 여러 항목으로 정리(`# fmt: skip`)해 4.1·4.3절 지면의 줄 번호와 일치시킴. 동작 변경 없음 |
 | 2026-11-07 | .gitignore | `requirements-lock.txt`를 추적 대상에서 제외(환경마다 `pip freeze`로 만드는 파일). 코드 변경 없음 |
+| 2026-11-19 | ch03/ch03_01_make_stale_json.py | 독스트링·주석의 '옛 기준/옛 설정' 표현을 '다른 기준'으로 정리(본문 병목의 옛 기준·새 기준 표기와 일치). 줄 수와 출력은 변경 없음 |
+| 2026-12-07 | ch02_01, ch02_02 | `ch02_01_log_scan.py`의 `LOG_DIR`을 `Path("data") / "logs"`로 적어 본문 발췌와 맞춤. `ch02_02_log_parse.py`에 `슬랙 항목 없음` 건수 출력을 추가(정상 0건, `-?`를 지운 변형에서 804건). 스크립트는 113줄 |
+| 2026-12-07 | ax_frame, ch03_02 | `ax_frame.load_dataset()`에 CSV가 없을 때 `FileNotFoundError`로 `data_generator.py` 실행을 안내하도록 추가. `ch03_02_hardware_model.py`의 "실수"를 "문제"로 통일 |
+| 2026-12-07 | ch04_01, ch04_02, ch04_03 | 본문 용어에 맞춰 "방법"·"단계"로 정리. `ch04_02_vectorize.py`는 구간 열을 `Volt_Band`(전압 구간)로 바꾸고 `best_ms()`에 타입 힌트를 추가, 측정용 파일은 `load_dataset()`으로 읽도록 변경 |
+| 2026-12-07 | ch05_01, ch05_02, ch05_03 | `ch05_01`의 "고른 기록" 표기와 확인 범위 문구 정리. `ch05_02`는 "기록된 구간"으로 바꾸고, `ch05_03`은 앞·뒤 절반 평균 출력을 추가 |
+| 2026-12-07 | log_generator | `data/log_generator.py`의 docstring과 주석 문구를 정리(생성 규칙은 그대로) |
 
 ---
 
