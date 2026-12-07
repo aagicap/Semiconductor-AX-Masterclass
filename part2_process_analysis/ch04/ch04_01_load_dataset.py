@@ -1,6 +1,6 @@
 """
 ch04_01_load_dataset.py
-통합 CSV를 기본 설정과 자료형 지정 두 방식으로 읽어
+통합 CSV를 기본 설정과 자료형 지정 두 방법으로 읽어
 자료형, 메모리, 적재 시간을 비교한다.
 """
 
@@ -15,7 +15,7 @@ from ax_settings import DATA_DIR
 from ax_text import pad
 
 BENCH_DIR = DATA_DIR / "bench"
-REPEAT = 5  # 적재를 반복해 가장 빠른 값을 쓴다
+REPEAT = 5  # 적재를 반복해 가장 짧은 시간을 쓴다
 
 
 def kib(df: pd.DataFrame) -> float:
@@ -46,7 +46,7 @@ def make_bench_file(df: pd.DataFrame, times: int) -> Path:
 
 
 def report() -> None:
-    """두 적재 방식의 자료형·메모리·시간을 출력한다."""
+    """자료형 지정 전후의 자료형·메모리와 엔진별 시간을 출력한다."""
     print("=" * 62)
     print(" 통합 CSV 적재: 기본 설정 대 자료형 지정")
     print("=" * 62)
