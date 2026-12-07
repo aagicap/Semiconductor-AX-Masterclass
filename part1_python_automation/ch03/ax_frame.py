@@ -27,7 +27,15 @@ DTYPES: dict[Hashable, str] = {
 
 
 def load_dataset(path: Path = CSV_PATH) -> pd.DataFrame:
-    """통합 CSV를 자료형과 날짜 형식을 지정해 읽는다."""
+    """통합 CSV를 자료형과 날짜 형식을 지정해 읽는다.
+
+    파일이 없으면 생성 스크립트를 먼저 실행하라는 오류를 낸다.
+    """
+    if not path.exists():
+        raise FileNotFoundError(
+            f"CSV가 없다: {path}\n"
+            "data/data_generator.py를 먼저 실행한다."
+        )
     return pd.read_csv(
         path,
         dtype=DTYPES,
@@ -36,7 +44,7 @@ def load_dataset(path: Path = CSV_PATH) -> pd.DataFrame:
     )
 
 
-# 4.3 무결성 점검 기준. 스키마 문서가 정한 값만 쓴다
+# 4.3 무결성 점검 기준. 데이터 명세가 정한 값만 쓴다
 COLUMNS = [
     "Timestamp", "Lot_ID", "Wafer_ID", "Die_X", "Die_Y",
     "Equipment_ID", "Path_ID", "Voltage", "Chamber_Temp",
@@ -51,7 +59,7 @@ INTERVAL = pd.Timedelta(minutes=5)  # 수집 간격
 
 
 def check_integrity(frame: pd.DataFrame) -> list[tuple[str, str, int]]:
-    """형식·키·관계를 점검해 (층위, 항목, 어긋난 수)를 돌려준다."""
+    """형식·키·관계를 점검해 (단계, 항목, 어긋난 수)를 돌려준다."""
     absent = [c for c in COLUMNS if c not in frame.columns]
     if absent:  # 열이 빠지면 나머지 점검을 할 수 없다
         return [("형식", "필수 열 16개 중 빠진 열", len(absent))]
