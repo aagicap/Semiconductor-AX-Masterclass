@@ -6,11 +6,12 @@ Copy-on-Write 동작을 점검한다.
 
 import timeit
 import warnings
+from collections.abc import Callable
 
 import numpy as np
 import pandas as pd
 
-from ax_frame import DTYPES, load_dataset
+from ax_frame import load_dataset
 from ax_settings import DATA_DIR, THRESHOLD
 from ax_text import pad
 
@@ -36,7 +37,12 @@ def by_vector(frame: pd.DataFrame, limit: float) -> pd.Series:
     return frame["Worst_Slack"] < limit
 
 
-def best_ms(func, frame: pd.DataFrame, limit: float, n: int) -> float:
+def best_ms(
+    func: Callable[[pd.DataFrame, float], pd.Series],
+    frame: pd.DataFrame,
+    limit: float,
+    n: int,
+) -> float:
     """n번 실행해 가장 짧은 시간(ms)을 돌려준다."""
     runs = timeit.repeat(lambda: func(frame, limit), number=1, repeat=n)
     return min(runs) * 1000
@@ -47,16 +53,16 @@ def add_columns(frame: pd.DataFrame, limit: float) -> pd.DataFrame:
     out = frame.copy()
     out["Is_Risky"] = out["Worst_Slack"] < limit
     out["Leakage_W"] = out["Leakage_Power"] / 1000
-    out["Temp_Band"] = np.select(
-        [out["Chamber_Temp"] < 70, out["Chamber_Temp"] < 80],
-        ["70 미만", "70~80"],
-        default="80 이상",
+    out["Volt_Band"] = np.select(
+        [out["Voltage"] < 1.0, out["Voltage"] < 1.2],
+        ["1.0 미만", "1.0~1.2"],
+        default="1.2 이상",
     )
     return out
 
 
 def check_copy_rules(frame: pd.DataFrame) -> list[str]:
-    """값을 바꾸는 세 가지 방식의 결과를 확인한다."""
+    """값을 바꾸는 세 가지 방법의 결과를 확인한다."""
     results = []
     work = frame.copy()
     before = work["Pressure"].iloc[0]
@@ -87,30 +93,30 @@ def check_copy_rules(frame: pd.DataFrame) -> list[str]:
     label = work
     same = label is work
     results.append(
-        f"[{'OK' if same else 'FAIL'}] 새 이름은 같은 객체를 가리킴"
+        f"[{'참고' if same else 'FAIL'}] 새 이름은 같은 객체를 가리킴"
     )
     return results
 
 
 def show_columns(wide: pd.DataFrame) -> None:
     """파생 열을 추가한 결과를 요약해 출력한다."""
-    band = pd.Series(wide["Temp_Band"]).value_counts().sort_index()
+    band = pd.Series(wide["Volt_Band"]).value_counts().sort_index()
     print(
         f"  파생 열 추가 후 : {wide.shape[0]:,}행 × {wide.shape[1]}열"
     )
     risky = pd.Series(wide["Is_Risky"]).sum()
     missing = pd.Series(wide["Leakage_W"]).isna().sum()
     print(f"  위험 판정 : {risky:,}건")
-    print(f"  누설 전력 단위 변환 결측 : {missing}건")
+    print(f"  누설 전력 단위 변환 결측 : {missing}개")
     for name, value in band.items():
-        print(f"  온도 구간 {pad(str(name), 10)}{value:,}행")
+        print(f"  전압 구간 {pad(str(name), 10)}{value:,}행")
     print("-" * 62)
 
 
 def report() -> None:
     """결과 일치, 처리 시간, 파생 열, 복사 규칙을 출력한다."""
     print("=" * 62)
-    print(" 벡터화 연산: 같은 판정을 세 가지 방식으로")
+    print(" 벡터화 연산: 같은 판정을 세 가지 방법으로")
     print("=" * 62)
     df = load_dataset()
 
@@ -125,17 +131,12 @@ def report() -> None:
     for name, value in counts.items():
         print(f"  {pad(name, 12)}위험 {value:,}건")
     verdict = "모두 같다" if same else "서로 다르다"
-    print(f"  세 방식의 판정 결과는 {verdict}")
+    print(f"  세 방법의 판정 결과는 {verdict}")
     print("-" * 62)
 
     print(f"  {pad('방법', 12)}{pad('5,000행(ms)', 16)}500,000행(ms)")
     if BENCH_PATH.exists():
-        big = pd.read_csv(
-            BENCH_PATH,
-            dtype=DTYPES,
-            parse_dates=["Timestamp"],
-            engine="pyarrow",
-        )
+        big = load_dataset(BENCH_PATH)
     else:
         big = None
         print(
@@ -166,7 +167,7 @@ def report() -> None:
     for line in check_copy_rules(df):
         print(f"  {line}")
     print(
-        "  [확인 범위] 값을 바꾸는 방식만 확인했다. 값의 타당성은 4.3절"
+        "  [확인 범위] 값을 바꾸는 방법만 확인했다. 값의 타당성은 4.3절"
     )
     print("=" * 62)
 
