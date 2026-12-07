@@ -37,7 +37,7 @@ def mark_outliers(frame: pd.DataFrame, column: str) -> pd.DataFrame:
     return work
 
 
-def report() -> None:
+def report() -> None:  # pylint: disable=too-many-locals
     """압력의 Z-Score 결과와 온도의 한계 사례를 출력한다."""
     df = load_dataset()
     print("=" * 62)
@@ -79,6 +79,9 @@ def report() -> None:
         f" (앞 절반 {int(tz.iloc[:half].sum())}"
         f", 뒤 절반 {int(tz.iloc[half:].sum())})"
     )
+    early = t.iloc[:half].mean()
+    late = t.iloc[half:].mean()
+    print(f"  {pad('앞 / 뒤 절반 평균', 20)}{early:.2f} / {late:.2f} ℃")
     print("-" * 62)
     print(
         f"  표시 열을 더한 사본 {marked.shape[1]}열"
