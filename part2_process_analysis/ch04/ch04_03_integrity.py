@@ -1,6 +1,6 @@
 """
 ch04_03_integrity.py
-통합 표의 무결성을 점검하고, 결측을 다루는 방식을 비교한다.
+통합 표의 무결성을 점검하고, 결측을 다루는 방법을 비교한다.
 실행 위치: 저장소 루트
 """
 
@@ -15,8 +15,8 @@ SEED = 42  # 가림 검증의 난수 시드
 
 
 def show_integrity(frame: pd.DataFrame) -> None:
-    """점검 결과를 층위별로 출력한다."""
-    print(f"  {pad('층위', 6)}{pad('점검 항목', 32)}어긋남")
+    """점검 결과를 단계별로 출력한다."""
+    print(f"  {pad('단계', 6)}{pad('점검 항목', 32)}어긋남")
     for layer, item, count in check_integrity(frame):
         mark = "[OK]" if count == 0 else "[확인]"
         print(f"  {pad(layer, 6)}{pad(item, 32)}{count:>4}  {mark}")
@@ -40,7 +40,7 @@ def rmse(guess: pd.Series, truth: pd.Series) -> float:
 
 
 def mask_test(series: pd.Series, seed: int) -> dict[str, float]:
-    """관측값을 결측 수만큼 가리고, 방식별로 채운 값의 오차를 잰다."""
+    """관측값을 결측 수만큼 가리고, 방법별로 채운 값의 오차를 잰다."""
     rng = np.random.default_rng(seed)
     size = int(series.isna().sum())
     hidden = rng.choice(series.dropna().index, size=size, replace=False)
@@ -56,7 +56,7 @@ def mask_test(series: pd.Series, seed: int) -> dict[str, float]:
 
 
 def show_missing(frame: pd.DataFrame) -> None:
-    """결측 처리 방식이 결과에 주는 영향을 비교한다."""
+    """결측 처리 방법이 결과에 주는 영향을 비교한다."""
     leak = pd.Series(frame[TARGET])
     lost = int(leak.isna().sum())
     kept = frame.dropna()
@@ -77,7 +77,7 @@ def show_missing(frame: pd.DataFrame) -> None:
     mixed = mixed.reset_index(drop=True)
     mixed_error = mask_test(mixed, SEED)["선형 보간"]
     errors["선형 보간(행 순서 섞음)"] = mixed_error
-    print(f"  {pad('방식', 28)}오차(RMSE)")
+    print(f"  {pad('방법', 28)}오차(RMSE)")
     for name, error in errors.items():
         print(f"  {pad(name, 28)}{error:.2f} mW")
 
