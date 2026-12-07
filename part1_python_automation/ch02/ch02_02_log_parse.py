@@ -87,6 +87,7 @@ def report() -> None:
     for path in files:
         records.extend(parse_file(path))
 
+    no_slack = sum(1 for r in records if r["worst_slack"] is None)
     no_leak = sum(1 for r in records if r["leakage_power"] is None)
     alarmed = sum(1 for r in records if r["alarm"] is not None)
     violated = sum(
@@ -98,6 +99,7 @@ def report() -> None:
     print(f"  파일 {len(files)}개에서 {len(records):,}건 추출")
     print("-" * 62)
     print(f"  누설 전력 항목 없음 : {no_leak:,}건")
+    print(f"  슬랙 항목 없음      : {no_slack:,}건")
     print(f"  상태 경고 표기      : {alarmed:,}건")
     print(f"  슬랙 음수           : {violated:,}건")
     print("-" * 62)

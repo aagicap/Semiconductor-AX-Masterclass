@@ -1,13 +1,13 @@
 """
 ch02_01_log_scan.py
-설계 리포트가 쌓인 디렉터리를 훑어 파일 목록과 규모를 파악한다.
-파일을 통째로 읽지 않고 한 줄씩 흘려보내며 집계한다.
+설계 리포트가 저장된 폴더를 읽어 파일 목록과 규모를 파악한다.
+파일을 통째로 읽지 않고 한 줄씩 읽으며 집계한다.
 """
 
 import unicodedata
 from pathlib import Path
 
-LOG_DIR = Path("data/logs")
+LOG_DIR = Path("data") / "logs"
 PATTERN = "sta_*.log"
 
 
@@ -45,14 +45,14 @@ def count_records(path: Path) -> tuple[int, int]:
 
 
 def report() -> None:
-    """디렉터리 안의 리포트 파일을 훑어 요약한다."""
+    """폴더 안의 리포트 파일을 읽어 요약한다."""
     print("=" * 62)
-    print(" 설계 리포트 디렉터리 스캔")
+    print(" 설계 리포트 폴더 스캔")
     print("=" * 62)
     print(f"  대상 경로 : {LOG_DIR.resolve()}")
 
     if not LOG_DIR.is_dir():
-        print("  [FAIL] 디렉터리를 찾을 수 없다.")
+        print("  [FAIL] 폴더를 찾을 수 없다.")
         print("         저장소 루트에서 실행했는지 확인하고,")
         print("         data/log_generator.py 를 먼저 실행한다.")
         print("=" * 62)
