@@ -1,6 +1,6 @@
 """
 ch05_01_boolean_filter.py
-교육용 확인 범위를 벗어난 압력 기록을 불리언 마스크로 골라낸다.
+교육용 확인 범위를 벗어난 압력 기록을 불리언 마스크로 고른다.
 실행 위치: 저장소 루트
 """
 
@@ -31,14 +31,14 @@ def mark_out(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def report() -> None:
-    """마스크 결과와 골라낸 행을 출력한다."""
+    """마스크 결과와 고른 행을 출력한다."""
     df = load_dataset()
     masks = pressure_masks(df)
     out = masks["out"]
     print("=" * 62)
     print(" 불리언 인덱싱: 압력 교육용 확인 범위 밖 기록 격리")
     print("=" * 62)
-    print(f"  확인 범위 : {LOW:.1f} ~ {HIGH:.1f} mTorr (교육용)")
+    print(f"  교육용 확인 범위 : {LOW:.1f} ~ {HIGH:.1f} mTorr")
     print(f"  {pad('범위 아래', 14)}{int(masks['below'].sum()):>5}행")
     print(f"  {pad('범위 위', 14)}{int(masks['above'].sum()):>5}행")
     print(
@@ -47,7 +47,7 @@ def report() -> None:
     )
     print("-" * 62)
     picked = df.loc[out, SHOW]
-    print("  골라낸 기록 (앞 5행)")
+    print("  고른 기록 (앞 5행)")
     for row in picked.head(5).itertuples(index=False):
         when = row.Timestamp.strftime("%m-%d %H:%M")
         print(
