@@ -1,7 +1,7 @@
 """
 log_generator.py
 통합 데이터셋의 설계 지표를 STA 타이밍 리포트 형태의 로그로
-되돌려 생성한다. 2장 파싱 실습의 입력 자료이며, 파싱 결과는
+생성한다. 2장 파싱 실습의 입력 자료이며, 파싱 결과는
 alphachip_v2_integrated_data.csv의 설계 컬럼과 일치한다.
 """
 
@@ -32,7 +32,7 @@ def build_line(row: pd.Series, rng: random.Random) -> str:
     else:
         leak = f"leak {row.Leakage_Power:.2f}"
         parts = [slack, leak, freq]
-        # 툴 설정에 따라 항목 순서가 바뀌는 상황을 모사한다.
+        # 도구 설정에 따라 항목 순서가 바뀌는 상황을 모사한다.
         if rng.random() < 0.10:
             parts = [leak, slack, freq]
 
