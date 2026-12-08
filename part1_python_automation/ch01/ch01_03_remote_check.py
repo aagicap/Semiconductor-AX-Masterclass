@@ -40,7 +40,7 @@ def report() -> None:
         ("운영체제", f"{platform.system()} {platform.release()}"),
         ("Python 버전", platform.python_version()),
         ("인터프리터 경로", sys.executable),
-        ("작업 디렉터리", str(Path.cwd())),
+        ("작업 폴더", str(Path.cwd())),
         ("논리 CPU 코어", str(os.cpu_count())),
     ]
 
