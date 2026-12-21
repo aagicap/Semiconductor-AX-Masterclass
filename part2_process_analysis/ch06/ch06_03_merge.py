@@ -187,7 +187,7 @@ def report() -> None:
     saved.to_csv(OUT_PATH, index=False)
     print(f"  저장 경로 : {OUT_PATH.relative_to(REPO_ROOT)}")
     print(f"  저장한 표 : {len(saved)}행 {saved.shape[1]}열")
-    print("  [관찰 범위] : 키의 짝과 값의 일치만 확인했다")
+    print("  [확인 범위] : 키의 짝과 값의 일치만 확인했다")
     print("  설계 값과 공정 값의 관계는 판단하지 않았다")
     print("=" * 62)
 
