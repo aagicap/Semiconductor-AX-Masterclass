@@ -48,7 +48,7 @@ def report() -> None:
         print(f"  [WAIT] {KEY_NAME} 미설정")
         print("         저장소 루트에 .env 파일을 만들고 아래 한 줄을")
         print(f"         적는다.  {KEY_NAME}=발급받은_키")
-        print("         키 발급 절차는 온라인 부록 B에서 안내한다.")
+        print("         키 발급 절차는 온라인 부록 E에서 안내한다.")
     elif not looks_like_key(key):
         print(f"  [WARN] {KEY_NAME} 값의 형식이 키와 다르다")
         print(f"         읽어 온 값 : {mask(key)}")

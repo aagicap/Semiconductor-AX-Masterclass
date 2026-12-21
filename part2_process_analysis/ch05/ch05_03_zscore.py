@@ -9,7 +9,7 @@ import pandas as pd
 from ax_frame import load_dataset
 from ax_text import pad
 
-LOW, HIGH = 13.5, 16.5  # 5.1절의 교육용 확인 범위
+LOW, HIGH = 13.5, 16.5  # 5.1절의 관찰 범위
 
 Z_LIMIT = 3.0  # 평균에서 표준편차의 몇 배 떨어지면 표시할지
 
@@ -87,7 +87,7 @@ def report() -> None:  # pylint: disable=too-many-locals
         f"  표시 열을 더한 사본 {marked.shape[1]}열"
         f" / 원본 {df.shape[1]}열"
     )
-    print("  [확인 범위] 값의 통계적 거리만 계산했다")
+    print("  [관찰 범위] : 값의 통계적 거리만 계산했다")
     print("  표시된 값이 공정 이상인지는 판단하지 않았다")
     print("=" * 62)
 

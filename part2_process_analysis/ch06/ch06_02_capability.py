@@ -12,7 +12,7 @@ from ax_stats import cp, cpk, cpl
 from ax_text import pad
 
 # 교육용 가상 규격: 지수 계산 전에 주어진 외부 기준으로 가정한 값.
-# 실제 장비·제품의 검증 규격이 아니며, 5.1절 확인 범위와 다르다.
+# 실제 장비·제품의 검증 규격이 아니며, 5.1절 교육용 확인 범위와 다르다.
 P_LSL, P_USL = 13.0, 17.5  # 압력(mTorr)
 SLACK_LSL = 0.0  # 슬랙(ns). 양불 판정 규칙과 같은 값, 상한 없음
 
@@ -78,7 +78,7 @@ def report() -> None:
         a_text = "-" if pd.isna(a) else f"{a:.2f}"
         print(f"  {lot_id}  {a_text:>10} {row['ETCHER_B']:>10.2f}")
     print("-" * 62)
-    print("  [확인 범위] 교육용 가상 규격으로 지수를 계산했다")
+    print("  확인 범위 : 교육용 가상 규격으로 지수를 계산했다")
     print("  공정이 안정 상태인지는 확인하지 않았다")
     print("=" * 62)
 

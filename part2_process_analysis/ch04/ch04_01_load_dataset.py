@@ -15,7 +15,7 @@ from ax_settings import DATA_DIR
 from ax_text import pad
 
 BENCH_DIR = DATA_DIR / "bench"
-REPEAT = 5  # 적재를 반복해 가장 짧은 시간을 쓴다
+REPEAT = 5  # 적재를 반복해 가장 짧은 시간을 사용한다
 
 
 def kib(df: pd.DataFrame) -> float:

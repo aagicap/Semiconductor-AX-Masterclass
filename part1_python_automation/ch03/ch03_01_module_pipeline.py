@@ -15,12 +15,12 @@ from ax_text import pad
 
 
 def load_previous(folder: Path, lot_id: str) -> dict | None:
-    """폴더에 저장된 로트 요약을 읽는다. 파일이 없으면 None."""
+    """폴더의 로트 JSON(요약·관찰 기준)을 읽는다. 없으면 None."""
     path = folder / f"{lot_id.lower()}.json"
     if not path.exists():
         return None
     payload = json.loads(path.read_text(encoding="utf-8"))
-    return payload["summary"]
+    return payload
 
 
 def report(compare_dir: Path) -> None:
@@ -50,18 +50,24 @@ def report(compare_dir: Path) -> None:
             verdict = "비교 대상 없음"
         else:
             compared += 1
-            if summary == before:
+            if summary == before["summary"]:
                 matched += 1
                 verdict = "일치"
             else:
-                verdict = f"불일치 (이전 위험 {before['risky_count']})"
+                old = before["summary"]["risky_count"]
+                base = before["threshold"]
+                verdict = f"불일치 (이전 위험 {old}, 이전 기준 {base})"
         count = pad(str(summary["record_count"]), 8)
         risky = pad(str(summary["risky_count"]), 8)
         print(f"  {pad(lot_id, 10)}{count}{risky}{verdict}")
 
     print("-" * 62)
+    total = summarize(records, THRESHOLD)
+    count = pad(str(total["record_count"]), 8)
+    risky = str(total["risky_count"])
+    print(f"  {pad('합계', 10)}{count}{risky}")
     print(f"  대조한 로트 {compared}개 중 일치 {matched}개")
-    print("  [확인 범위] 요약 항목만 대조했다. 레코드 본문은 3.3절")
+    print("  [확인 범위] 요약 항목만 대조했다. 레코드 본문은 미대조")
     print("=" * 62)
 
 

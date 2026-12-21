@@ -72,7 +72,7 @@ def parse_file(path: Path) -> list[dict]:
 def load_records(
     log_dir: Path = LOG_DIR, pattern: str = PATTERN
 ) -> list[dict]:
-    """디렉터리의 리포트를 모두 읽어 레코드 목록으로 만든다."""
+    """폴더의 리포트를 모두 읽어 레코드 목록으로 만든다."""
     records = []
     for path in sorted(log_dir.glob(pattern)):
         records.extend(parse_file(path))

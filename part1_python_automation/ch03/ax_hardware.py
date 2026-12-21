@@ -6,7 +6,7 @@ ax_hardware.py
 
 from dataclasses import dataclass, field
 
-from ax_summary import is_risky, summarize
+import ax_summary
 
 
 @dataclass(frozen=True)
@@ -25,7 +25,7 @@ class Die:
 
     def is_risky(self, threshold: float) -> bool:
         """3.1절 판정 함수에 자신의 속성을 넘긴다."""
-        return is_risky(vars(self), threshold)
+        return ax_summary.is_risky(vars(self), threshold)
 
 
 @dataclass
@@ -43,8 +43,9 @@ class Wafer:
 
     def add(self, die: Die) -> None:
         """다른 웨이퍼의 다이가 섞이지 않게 확인한 뒤 담는다."""
-        if (die.lot_id, die.wafer_id) != self.key:
-            raise ValueError(f"{self.key} 에 다른 다이: {die.lot_id}")
+        got = (die.lot_id, die.wafer_id)
+        if got != self.key:
+            raise ValueError(f"{self.key} 에 다른 다이: {got}")
         self.dies.append(die)
 
     def risky_dies(self, threshold: float) -> list[Die]:
@@ -73,7 +74,8 @@ class Lot:
 
     def summary(self, threshold: float) -> dict:
         """3.1절 요약 함수로 로트 요약을 만든다."""
-        return summarize([vars(d) for d in self.dies], threshold)
+        dies = [vars(d) for d in self.dies]
+        return ax_summary.summarize(dies, threshold)
 
 
 def build_lots(records: list[dict]) -> dict[str, Lot]:

@@ -40,7 +40,7 @@ def rmse(guess: pd.Series, truth: pd.Series) -> float:
 
 
 def mask_test(series: pd.Series, seed: int) -> dict[str, float]:
-    """관측값을 결측 수만큼 가리고, 방법별로 채운 값의 오차를 잰다."""
+    """관측값을 결측 수만큼 가리고, 방법별 복원값의 오차를 계산한다."""
     rng = np.random.default_rng(seed)
     size = int(series.isna().sum())
     hidden = rng.choice(series.dropna().index, size=size, replace=False)
@@ -107,7 +107,7 @@ def report() -> None:
     print(f"  {pad('원본(바꾸지 않음)', 28)}{df.shape[1]}열")
     print(f"  {pad('표시된 행', 28)}{count}행")
     print("  [확인 범위] 기록 형식·키·관계만 점검했다")
-    print("  센서값이 정상 범위인지는 5장에서 판단한다")
+    print("  센서값이 정상 범위인지는 이 점검에 포함되지 않는다")
     print("=" * 62)
 
 

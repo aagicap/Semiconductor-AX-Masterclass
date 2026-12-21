@@ -87,14 +87,15 @@ def show_bands(df: pd.DataFrame) -> None:
 def show_clues(df: pd.DataFrame) -> None:
     """[4] 온도와 유량을 떼어 볼 단서와 경고 코드 기록 수를 출력한다."""
     print("  [4] 온도와 유량을 떼어 볼 단서")
-    a_hot = (df["Equipment_ID"] == "ETCHER_A") & (
-        df["Chamber_Temp"] > 75
-    )
-    print(
-        f"  ETCHER_A 75℃ 초과 {int(a_hot.sum())}행:"
-        f" 유량 평균 {df.loc[a_hot, 'Gas_Flow'].mean():.1f},"
-        f" 불량률 {fail_rate(df.loc[a_hot, 'Pass_Fail']):.1f}%"
-    )
+    for name in ("ETCHER_A", "ETCHER_B"):
+        hot = (df["Equipment_ID"] == name) & (df["Chamber_Temp"] > 75)
+        print(
+            f"  {name} 75℃ 초과 {int(hot.sum())}행:"
+            f" 유량 평균 {df.loc[hot, 'Gas_Flow'].mean():.1f},"
+            f" 불량률 {fail_rate(df.loc[hot, 'Pass_Fail']):.1f}%,"
+            f" 유량 {GAS_WARN:.0f} 미만"
+            f" {int((hot & (df['Gas_Flow'] < GAS_WARN)).sum())}행"
+        )
     low_gas = df["Gas_Flow"] < GAS_WARN
     g202 = df["Error_Code"] == "ERR-G202"
     print(
@@ -119,7 +120,7 @@ def report() -> None:
     print("-" * 62)
     show_clues(df)
     print("-" * 62)
-    print("  [확인 범위] 관측값이 함께 움직이는 모습만 확인했다")
+    print("  확인 범위 : 관측값이 함께 움직이는 모습만 확인했다")
     print("  어느 값이 다른 값을 바꾸었는지는 판단하지 않았다")
     print("=" * 62)
 

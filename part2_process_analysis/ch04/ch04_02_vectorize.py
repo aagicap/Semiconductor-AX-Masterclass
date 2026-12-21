@@ -16,7 +16,7 @@ from ax_settings import DATA_DIR, THRESHOLD
 from ax_text import pad
 
 BENCH_PATH = DATA_DIR / "bench" / "integrated_x100.csv"
-REPEAT = 5  # 반복 측정 횟수. 가장 짧은 값을 쓴다
+REPEAT = 5  # 반복 측정 횟수. 가장 짧은 값을 사용한다
 
 
 def by_iterrows(frame: pd.DataFrame, limit: float) -> pd.Series:
@@ -37,7 +37,7 @@ def by_vector(frame: pd.DataFrame, limit: float) -> pd.Series:
     return frame["Worst_Slack"] < limit
 
 
-def best_ms(
+def best_run_ms(
     func: Callable[[pd.DataFrame, float], pd.Series],
     frame: pd.DataFrame,
     limit: float,
@@ -147,12 +147,12 @@ def report() -> None:
         ("apply", by_apply),
         ("벡터화", by_vector),
     ):
-        small_ms = best_ms(func, df, THRESHOLD, REPEAT)
+        small_ms = best_run_ms(func, df, THRESHOLD, REPEAT)
         big_ms = None  # 파일이 없으면 재지 않는다
         if big is not None:
             # 500,000행 반복문은 수 초가 걸리므로 한 번만 잰다
             big_n = 1 if name == "iterrows" else REPEAT
-            big_ms = best_ms(func, big, THRESHOLD, big_n)
+            big_ms = best_run_ms(func, big, THRESHOLD, big_n)
         print(
             f"  {pad(name, 12)}{pad(f'{small_ms:,.2f}', 16)}"
             f"{'-' if big_ms is None else f'{big_ms:,.2f}'}"

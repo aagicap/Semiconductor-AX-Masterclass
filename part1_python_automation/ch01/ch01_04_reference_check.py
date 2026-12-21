@@ -12,7 +12,7 @@ def add_outlier(samples: list) -> None:
 
 
 def rebind(samples: list) -> None:
-    """전달받은 이름에 새 목록을 대입한다. 원본과 연결이 끊긴다."""
+    """전달받은 이름에 새 목록을 대입한다. 원본은 바뀌지 않는다."""
     samples = [0.0]
     print(f"  같은 객체인가 : {samples is TEMPS}")
 

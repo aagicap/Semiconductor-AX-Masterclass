@@ -19,7 +19,7 @@ def time_indexed() -> pd.DataFrame:
 
 
 def daily_pressure(df: pd.DataFrame) -> pd.DataFrame:
-    """하루 단위로 묶어 압력의 개수·평균·표준편차를 구한다."""
+    """일별로 묶어 압력의 개수·평균·표준편차를 구한다."""
     daily = df["Pressure"].resample("D").agg(["count", "mean", "std"])
     return daily.round(3)
 
@@ -45,10 +45,10 @@ def report() -> None:
     print(f"  인덱스 자료형 : {df.index.dtype}")
     print("-" * 62)
     day = df.loc["2026-01-03"]
-    span = df.loc["2026-01-05 08:00":"2026-01-05 11:55"]
+    window = df.loc["2026-01-05 08:00":"2026-01-05 11:55"]
     morning = df.between_time("08:00", "08:55")
     print(f"  {pad('1월 3일 하루', 26)}{len(day):>5}행")
-    print(f"  {pad('1월 5일 08:00~11:55', 26)}{len(span):>5}행")
+    print(f"  {pad('1월 5일 08:00~11:55', 26)}{len(window):>5}행")
     print(f"  {pad('매일 08:00~08:55', 26)}{len(morning):>5}행")
     start, end = lot_window(df, "LOT_03")
     hours = (end - start) / pd.Timedelta(hours=1)
@@ -66,7 +66,7 @@ def report() -> None:
             f"{row['mean']:<10.3f}{row['std']:.3f}"
         )
     print("-" * 62)
-    print("  [확인 범위] 압력의 시간 구간 요약만 계산했다")
+    print("  [관찰 범위] : 압력의 시간 구간 요약만 계산했다")
     print("  구간 사이의 차이가 무엇 때문인지는 판단하지 않았다")
     print("=" * 62)
 
