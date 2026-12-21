@@ -78,7 +78,7 @@ def report() -> None:
         a_text = "-" if pd.isna(a) else f"{a:.2f}"
         print(f"  {lot_id}  {a_text:>10} {row['ETCHER_B']:>10.2f}")
     print("-" * 62)
-    print("  확인 범위 : 교육용 가상 규격으로 지수를 계산했다")
+    print("  [관찰 범위] : 교육용 가상 규격으로 지수를 계산했다")
     print("  공정이 안정 상태인지는 확인하지 않았다")
     print("=" * 62)
 
