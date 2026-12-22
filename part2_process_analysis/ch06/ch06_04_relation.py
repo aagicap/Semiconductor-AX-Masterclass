@@ -1,6 +1,6 @@
 """
 ch06_04_relation.py  (6.4절 미니 프로젝트 해답)
-병합한 설계·공정 표에서 장비 변동성과 웨이퍼 수율 하락이
+병합한 설계·공정 데이터에서 공정 조건과 수율 하락이
 어떻게 함께 움직이는지 단계별로 추적한다.
 실행 위치: 저장소 루트
 """
@@ -49,7 +49,7 @@ def show_wafers(wafers: pd.DataFrame) -> None:
             f"  {part.gas.mean():9.2f}"
         )
     print("-" * 62)
-    print("  [2] 웨이퍼 평균값 사이의 피어슨 상관계수(장비별)")
+    print("  [2] 장비별 상관계수(웨이퍼 평균값, 피어슨)")
     for name, part in wafers.groupby("equipment"):
         c = part[["temp", "gas", "rate"]].corr()
         tg, tr = c.loc["temp", "gas"], c.loc["temp", "rate"]
@@ -61,7 +61,7 @@ def show_wafers(wafers: pd.DataFrame) -> None:
 
 def show_bands(df: pd.DataFrame) -> None:
     """[3] 온도 구간별 불량률과 불량이 나타난 온도 범위를 출력한다."""
-    print("  [3] 온도 구간(℃) x 장비 불량률(다이 단위)")
+    print("  [3] 온도 구간별 불량률(℃ 구간 x 장비, 다이 단위)")
     print("  구간            A 다이  A 불량률   B 다이  B 불량률")
     for band, row in band_table(df).iterrows():
         print(
@@ -85,8 +85,8 @@ def show_bands(df: pd.DataFrame) -> None:
 
 
 def show_clues(df: pd.DataFrame) -> None:
-    """[4] 온도와 유량을 떼어 볼 단서와 경고 코드 기록 수를 출력한다."""
-    print("  [4] 온도와 유량을 떼어 볼 단서")
+    """[4] 온도·유량 분리에 쓸 행 수와 경고 코드 기록 수를 출력한다."""
+    print("  [4] 온도·유량 분리(75℃ 초과 행의 유량 비교)")
     for name in ("ETCHER_A", "ETCHER_B"):
         hot = (df["Equipment_ID"] == name) & (df["Chamber_Temp"] > 75)
         print(
@@ -112,7 +112,7 @@ def report() -> None:
         return
     df = pd.read_csv(MERGED_PATH)
     print("=" * 62)
-    print(" 장비 변동성과 웨이퍼 수율 하락의 관계 추적")
+    print(" 공정 조건과 수율 하락의 관계 추적")
     print("=" * 62)
     show_wafers(wafer_table(df))
     print("-" * 62)

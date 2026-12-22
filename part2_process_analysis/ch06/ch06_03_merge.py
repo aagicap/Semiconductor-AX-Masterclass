@@ -84,7 +84,7 @@ def has_stale_alarms(design: pd.DataFrame) -> bool:
 def merge_design_process(
     design: pd.DataFrame, process: pd.DataFrame
 ) -> pd.DataFrame:
-    """제조 식별자로 1:1 병합한다. 짝이 없는 행도 남겨 표시한다."""
+    """복합 키로 1:1 병합한다. 짝이 없는 행도 남겨 표시한다."""
     return design.merge(
         process,
         on=KEY_COLUMNS,
@@ -122,7 +122,7 @@ def show_wrong_keys(
 ) -> None:
     """키를 잘못 고르면 행이 얼마나 불어나는지, validate가
     어떻게 막는지 보여 준다."""
-    print("  [잘못된 키] 같은 표를 병합하면 생기는 행 수")
+    print("  [잘못된 키] 같은 데이터프레임을 병합하면 생기는 행 수")
     for key in (["Wafer_ID"], ["Lot_ID", "Wafer_ID"], ["Path_ID"]):
         rows = wrong_key_rows(csv, key)
         print(f"  {pad(' + '.join(key), 20)}{rows:>10,}행")
@@ -186,7 +186,7 @@ def report() -> None:
     OUT_PATH.parent.mkdir(exist_ok=True)
     saved.to_csv(OUT_PATH, index=False)
     print(f"  저장 경로 : {OUT_PATH.relative_to(REPO_ROOT)}")
-    print(f"  저장한 표 : {len(saved)}행 {saved.shape[1]}열")
+    print(f"  저장 크기 : {len(saved)}행 {saved.shape[1]}열")
     print("  [확인 범위] : 키의 짝과 값의 일치만 확인했다")
     print("  설계 값과 공정 값의 관계는 판단하지 않았다")
     print("=" * 62)
