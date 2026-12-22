@@ -1,6 +1,6 @@
 """
 ch06_02_capability.py
-압력과 슬랙의 산포를 요약하고, 교육용 가상 규격으로 공정능력지수를
+압력과 슬랙의 산포를 요약하고, 실습용 가상 규격으로 공정능력지수를
 계산한다. 기간 전체로 낸 지수와 로트별로 나눈 지수를 비교한다.
 실행 위치: 저장소 루트
 """
@@ -11,7 +11,7 @@ from ax_frame import load_dataset
 from ax_stats import cp, cpk, cpl
 from ax_text import pad
 
-# 교육용 가상 규격: 지수 계산 전에 주어진 외부 기준으로 가정한 값.
+# 실습용 가상 규격: 지수 계산 전에 주어진 외부 기준으로 가정한 값.
 # 실제 장비·제품의 검증 규격이 아니며, 5.1절 관찰 범위와 다르다.
 P_LSL, P_USL = 13.0, 17.5  # 압력(mTorr)
 SLACK_LSL = 0.0  # 슬랙(ns). 양불 판정 규칙과 같은 값, 상한 없음
@@ -40,7 +40,7 @@ def report() -> None:
     """압력의 Cp·Cpk와 슬랙의 산포·Cpl을 출력한다."""
     df = load_dataset()
     print("=" * 62)
-    print(" 산포 요약과 공정능력지수 (교육용 가상 규격)")
+    print(" 산포 요약과 공정능력지수 (실습용 가상 규격)")
     print("=" * 62)
     p = df["Pressure"]
     print(f"  압력  가상 규격 {P_LSL} ~ {P_USL} mTorr")
@@ -78,7 +78,7 @@ def report() -> None:
         a_text = "-" if pd.isna(a) else f"{a:.2f}"
         print(f"  {lot_id}  {a_text:>10} {row['ETCHER_B']:>10.2f}")
     print("-" * 62)
-    print("  [확인 범위] : 교육용 가상 규격으로 지수를 계산했다")
+    print("  [확인 범위] : 실습용 가상 규격으로 지수를 계산했다")
     print("  공정이 안정 상태인지는 확인하지 않았다")
     print("=" * 62)
 
