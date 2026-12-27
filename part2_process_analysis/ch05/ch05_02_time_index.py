@@ -11,7 +11,7 @@ from ax_text import pad
 
 
 def time_indexed() -> pd.DataFrame:
-    """수집 시각을 인덱스로 둔 표를 돌려준다."""
+    """수집 시각을 인덱스로 둔 데이터프레임을 돌려준다."""
     df = load_dataset().set_index("Timestamp")
     if not df.index.is_monotonic_increasing:
         raise ValueError("수집 시각이 시간순이 아니다")
