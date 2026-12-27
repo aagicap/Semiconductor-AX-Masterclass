@@ -48,6 +48,15 @@ def show_wafers(wafers: pd.DataFrame) -> None:
             f"  {part.rate.mean():6.2f}%  {part.temp.mean():7.2f}"
             f"  {part.gas.mean():9.2f}"
         )
+    print("  로트별 온도 평균(℃)")
+    print("  로트      ETCHER_A   ETCHER_B")
+    temps = wafers.groupby(["Lot_ID", "equipment"])["temp"].mean()
+    for lot, row in temps.unstack("equipment").iterrows():
+        a, b = (
+            "-" if pd.isna(v) else f"{v:.1f}"
+            for v in (row["ETCHER_A"], row["ETCHER_B"])
+        )
+        print(f"  {pad(str(lot), 10)}{a:>8}{b:>11}")
     print("-" * 62)
     print("  [2] 장비별 상관계수(웨이퍼 평균값, 피어슨)")
     for name, part in wafers.groupby("equipment"):
@@ -75,7 +84,7 @@ def show_bands(df: pd.DataFrame) -> None:
     low, high = t[failed].min(), t[failed].max()
     print(
         f"  불량 다이 온도 {low:.2f} ~ {high:.2f}"
-        f" / 정상 다이 최고 {t[~failed].max():.2f}"
+        f" / 양품 다이 최고 {t[~failed].max():.2f}"
     )
     hot = t > 85
     print(
@@ -97,6 +106,13 @@ def show_clues(df: pd.DataFrame) -> None:
             f" {int((hot & (df['Gas_Flow'] < GAS_WARN)).sum())}행"
         )
     low_gas = df["Gas_Flow"] < GAS_WARN
+    for name in ("ETCHER_A", "ETCHER_B"):
+        only = (df["Equipment_ID"] == name) & (df["Chamber_Temp"] <= 75)
+        only &= low_gas
+        line = f"  {name} 75℃ 이하·유량 {GAS_WARN:.0f} 미만 {int(only.sum())}행"
+        if only.any():
+            line += f": 불량률 {fail_rate(df.loc[only, 'Pass_Fail']):.1f}%"
+        print(line)
     g202 = df["Error_Code"] == "ERR-G202"
     print(
         f"  유량 {GAS_WARN:.0f} 미만 {int(low_gas.sum())}행"
