@@ -30,7 +30,7 @@ def spread(values: pd.Series) -> dict[str, float]:
 
 
 def slack_cpl_by(df: pd.DataFrame, key: list[str]) -> pd.Series:
-    """묶음별로 슬랙의 Cpl(하한 쪽 여유)을 계산한다."""
+    """묶음별로 슬랙의 Cpl(하한 쪽 지수)을 계산한다."""
     return df.groupby(key, observed=True)["Worst_Slack"].agg(
         lambda s: cpl(s, SLACK_LSL)
     )

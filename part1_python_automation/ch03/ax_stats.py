@@ -18,17 +18,17 @@ def cp(values: pd.Series, lower: float, upper: float) -> float:
 
 
 def cpu(values: pd.Series, upper: float) -> float:
-    """평균에서 규격 상한까지의 여유를 3σ로 나눈다."""
+    """평균에서 규격 상한까지의 거리를 3σ로 나눈다."""
     return (upper - values.mean()) / (3 * values.std())
 
 
 def cpl(values: pd.Series, lower: float) -> float:
-    """평균에서 규격 하한까지의 여유를 3σ로 나눈다."""
+    """평균에서 규격 하한까지의 거리를 3σ로 나눈다."""
     return (values.mean() - lower) / (3 * values.std())
 
 
 def cpk(values: pd.Series, lower: float, upper: float) -> float:
-    """양쪽 규격 가운데 가까운 쪽의 여유. Cpu와 Cpl 중 작은 값이다."""
+    """양쪽 규격 가운데 가까운 쪽의 지수. Cpu와 Cpl 중 작은 값이다."""
     return min(cpu(values, upper), cpl(values, lower))
 
 

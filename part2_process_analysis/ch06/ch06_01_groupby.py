@@ -55,6 +55,7 @@ def report() -> None:
     print(" GroupBy 집계: 장비별·로트별 불량률")
     print("=" * 62)
     eq = by_equipment(df)
+    print("  [장비별 집계]")
     print("  장비        웨이퍼   다이   불량   불량률")
     for row in eq.itertuples():
         print(
@@ -72,6 +73,7 @@ def report() -> None:
         fail_rate
     )
     table = by_lot_equipment(df)
+    print("  [로트 × 장비 교차표]")
     print("  로트     로트 전체   웨이퍼 A/B   A 불량률   B 불량률")
     for lot_id in table.index:
         w = table.loc[lot_id, "wafers"].fillna(0).astype(int)

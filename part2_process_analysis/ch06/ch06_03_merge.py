@@ -1,6 +1,6 @@
 """
 ch06_03_merge.py
-3.3절 파싱 엔진의 설계 레코드(JSON)와 통합 CSV의 제조 관측·결과 열을
+3.3절 파싱 엔진의 설계 데이터(JSON)와 통합 CSV의 공정 데이터 열을
 제조 식별자로 병합하고, 병합이 맞게 되었는지 확인한다.
 실행 위치: 저장소 루트
 """
@@ -29,7 +29,7 @@ RENAME = {
     "operating_freq": "Operating_Freq",
     "alarm": "Alarm",
 }
-# 제조 관측·결과 열. Voltage는 설계 리포트에 없어 여기서 다루지 않는다
+# 공정 데이터(제조 관측·결과) 열. Voltage는 설계 리포트에 없어 여기서 다루지 않는다
 PROCESS_COLUMNS = [
     "Timestamp",
     "Equipment_ID",
@@ -140,7 +140,7 @@ def show_wrong_keys(
 def report() -> None:
     """병합 결과와 검증 항목을 출력한다."""
     print("=" * 62)
-    print(" 설계 레코드(JSON) + 제조 관측·결과(CSV) 병합")
+    print(" 설계 데이터(JSON) + 공정 데이터(CSV) 병합")
     print("=" * 62)
     try:
         design = load_design()
@@ -156,13 +156,13 @@ def report() -> None:
     csv = load_dataset()
     process = csv[KEY_COLUMNS + PROCESS_COLUMNS]
     for name, part in (
-        ("설계 레코드", design),
-        ("제조 관측·결과", process),
+        ("설계 데이터", design),
+        ("공정 데이터", process),
     ):
         rows, cols = part.shape
         print(f"  {pad(name, 16)}{rows:>6}행 {cols:>3}열")
 
-    for name, part in (("설계", design), ("제조", process)):
+    for name, part in (("설계", design), ("공정", process)):
         dup = int(part.duplicated(KEY_COLUMNS).sum())
         print(f"  {pad(name + ' 복합 키 중복', 16)}{dup:>6}행")
     merged = merge_design_process(design, process)
@@ -173,7 +173,7 @@ def report() -> None:
     )
     print(
         f"  {pad('짝 확인', 16)}양쪽 {sides['both']}"
-        f" / 설계만 {sides['left_only']} / 제조만 {sides['right_only']}"
+        f" / 설계만 {sides['left_only']} / 공정만 {sides['right_only']}"
     )
     print("-" * 62)
     print("  [대조] 병합한 설계 값과 통합 CSV의 같은 열")
