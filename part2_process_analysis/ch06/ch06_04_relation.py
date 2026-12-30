@@ -13,7 +13,7 @@ from ax_text import pad
 
 MERGED_PATH = DATA_DIR / "processed" / "design_process.csv"
 WAFER_KEY = ["Lot_ID", "Wafer_ID"]
-TEMP_BINS = [0, 75, 80, 85, 100]  # 관찰용 구간(℃). 규격이 아니다
+TEMP_BINS = [0, 75, 80, 85, 100]  # 관찰용 구간(℃). 규격이 아니다.
 GAS_WARN = 88.0  # 경고 코드 기록 기준(sccm). 일러두기 참고
 
 
@@ -136,8 +136,8 @@ def report() -> None:
     print("-" * 62)
     show_clues(df)
     print("-" * 62)
-    print("  [확인 범위] : 관측값이 함께 움직이는 모습만 확인했다")
-    print("  어느 값이 다른 값을 바꾸었는지는 판단하지 않았다")
+    print("  [확인 범위] : 관측값이 함께 움직이는 모습만 확인했다.")
+    print("  어느 값이 다른 값을 바꾸었는지는 판단하지 않았다.")
     print("=" * 62)
 
 

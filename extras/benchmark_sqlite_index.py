@@ -4,7 +4,7 @@ process_die를 행 수만 늘린 측정용 복제 데이터베이스로 만들�
 (Equipment_ID, Timestamp) 인덱스 전후의 조회 시간을 행 수별로 잰다.
 복제 행은 Lot_ID에 복제 번호를 붙여 키만 겹치지 않게 한 것이다.
 분석에는 쓰지 않는다.
-실행 위치: 저장소 루트 (먼저 ch08_01_build_db.py를 실행한다)
+실행 위치: 저장소 루트 (먼저 ch08_01_build_db.py를 실행한다).
 """
 
 import sqlite3
@@ -23,7 +23,7 @@ PARAMS = ("ETCHER_B", "2026-01-10", "2026-01-12")
 
 
 def best_ms(con: sqlite3.Connection, repeat: int = 20) -> float:
-    """repeat회 조회의 평균 시간(ms)을 5번 재고 가장 작은 값."""
+    """repeat회 조회의 평균 시간(ms)을 5번 재고 가장 작은 값"""
     times = []
     for _ in range(5):
         start = time.perf_counter()
@@ -81,7 +81,7 @@ def main() -> None:
         print(f"  {rows:>9,}  {t0:>8.2f}  {t1:>8.2f}  {t0 / t1:>6.1f}")
     BENCH_DB.unlink(missing_ok=True)
     print("-" * 56)
-    print("  [확인 범위] 이 환경에서 한 가지 조회의 시간만 쟀다")
+    print("  [확인 범위] 이 환경에서 한 가지 조회의 시간만 쟀다.")
     print("=" * 56)
 
 

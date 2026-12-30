@@ -14,7 +14,7 @@ def time_indexed() -> pd.DataFrame:
     """수집 시각을 인덱스로 둔 데이터프레임을 돌려준다."""
     df = load_dataset().set_index("Timestamp")
     if not df.index.is_monotonic_increasing:
-        raise ValueError("수집 시각이 시간순이 아니다")
+        raise ValueError("수집 시각이 시간순이 아니다.")
     return df
 
 
@@ -66,8 +66,8 @@ def report() -> None:
             f"{row['mean']:<10.3f}{row['std']:.3f}"
         )
     print("-" * 62)
-    print("  [확인 범위] : 압력의 시간 구간 요약만 계산했다")
-    print("  구간 사이의 차이가 무엇 때문인지는 판단하지 않았다")
+    print("  [확인 범위] : 압력의 시간 구간 요약만 계산했다.")
+    print("  구간 사이의 차이가 무엇 때문인지는 판단하지 않았다.")
     print("=" * 62)
 
 

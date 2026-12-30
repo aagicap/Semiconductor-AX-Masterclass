@@ -2,7 +2,7 @@
 ch09_03_daily_dashboard.py  (9.3절 미니 프로젝트 모범 답안)
 8.3절 ETL 데이터베이스로 보고 기준일의 '일일 팹 수율 대시보드'를
 엑셀로 만든다. 저장한 파일을 다시 열어 핵심 값을 확인한다.
-실행 위치: 저장소 루트. 기준일을 정하려면 --date 2026-01-15처럼 준다
+실행 위치: 저장소 루트. 기준일을 정하려면 --date 2026-01-15처럼 준다.
 """
 
 import argparse
@@ -29,9 +29,9 @@ WARN_FILL = PatternFill("solid", fgColor="F8D7DA")
 COCKPIT = DATA_DIR / "processed" / "figures" / "ch07_03_cockpit.png"
 DONE_RULE = (
     "웨이퍼별 다이 100개의 관측이 모두 있을 때, 마지막 관측 시각이 "
-    "속한 날짜. 보고서 집계용 교육 정의이며 공정 완료 이벤트가 아니다"
+    "속한 날짜. 보고서 집계용 교육 정의이며 공정 완료 이벤트가 아니다."
 )
-# 입력 점검(지침 8-2.1). 실패 이력(FAILED)은 판단 근거로 쓰지 않는다
+# 입력 점검(지침 8-2.1). 실패 이력(FAILED)은 판단 근거로 쓰지 않는다.
 EXPECTED = {
     "process_die 행": N_ROWS,
     "design_die 행": N_ROWS,
@@ -66,16 +66,16 @@ def load_input() -> pd.DataFrame:
     wrong = {k: v for k, v in found.items() if v != EXPECTED[k]}
     if wrong:
         raise RuntimeError(
-            f"입력 점검 실패 {wrong}. 8.3절 적재를 확인한다"
+            f"입력 점검 실패 {wrong}. 8.3절 적재를 확인한다."
         )
     return process
 
 
 def wafer_table(process: pd.DataFrame) -> pd.DataFrame:
     """웨이퍼 요약에 완료일과 교육용 경고 기준을 더한다."""
-    wafers = wafer_summary(process)  # 장비가 둘 이상이면 여기서 멈춘다
+    wafers = wafer_summary(process)  # 장비가 둘 이상이면 여기서 멈춘다.
     short = int((wafers["dies"] != DIES_PER_WAFER).sum())
-    if short:  # 다이가 모자란 웨이퍼를 완료로 보지 않는다
+    if short:  # 다이가 모자란 웨이퍼를 완료로 보지 않는다.
         raise RuntimeError(
             f"다이가 {DIES_PER_WAFER}개가 아닌 웨이퍼 {short}장"
         )
@@ -115,7 +115,7 @@ def write_info(wb: Workbook, day: datetime) -> None:
     ws = wb.worksheets[0]
     ws.title = "정보"
     rule = (
-        f"웨이퍼별 불량률 {WARN_RATE:.2f} 이상. 출하 판정 기준이 아니다"
+        f"웨이퍼별 불량률 {WARN_RATE:.2f} 이상. 출하 판정 기준이 아니다."
     )
     rows = [
         ("보고 기준일", day),
@@ -172,7 +172,7 @@ def write_dashboard(wb: Workbook, day, today, trend) -> None:
         TREND_ROW,
     )
     set_widths(ws, [24, 14, 10, 10, 10])
-    if not rows:  # 추이가 없으면 차트를 그리지 않는다
+    if not rows:  # 추이가 없으면 차트를 그리지 않는다.
         return
     last = TREND_ROW + len(rows)
     chart = LineChart()
@@ -183,10 +183,10 @@ def write_dashboard(wb: Workbook, day, today, trend) -> None:
     chart.set_categories(
         Reference(ws, min_col=1, min_row=TREND_ROW + 1, max_row=last)
     )
-    chart.varyColors = False  # 구간마다 색을 바꾸지 않는다
-    chart.series[0].smooth = False  # 곡선 보간은 없는 값을 그린다
+    chart.varyColors = False  # 구간마다 색을 바꾸지 않는다.
+    chart.series[0].smooth = False  # 곡선 보간은 없는 값을 그린다.
     chart.x_axis.number_format = "mm-dd"
-    chart.x_axis.delete = chart.y_axis.delete = False  # 축을 보인다
+    chart.x_axis.delete = chart.y_axis.delete = False  # 축을 보인다.
     chart.legend = None
     chart.width, chart.height = 18, 8
     ws.add_chart(chart, "G3")
@@ -218,10 +218,10 @@ def write_figure(wb: Workbook) -> None:
     ws = wb.create_sheet("참고 그림")
     ws["A1"] = (
         "전체 Core 50웨이퍼의 누적 분석 참고 그림이며, "
-        "보고 기준일의 일일 지표를 나타내지 않는다"
+        "보고 기준일의 일일 지표를 나타내지 않는다."
     )
     if not COCKPIT.exists():
-        ws["A2"] = "그림 없음: 7.3절 ch07_03을 먼저 실행한다"
+        ws["A2"] = "그림 없음: 7.3절 ch07_03을 먼저 실행한다."
         return
     img = Image(str(COCKPIT))
     img.width, img.height = 640, round(640 * img.height / img.width)
@@ -255,7 +255,7 @@ def report(out: Path, day: datetime, how: str, cut: tuple) -> None:
 
 
 def main() -> None:
-    """점검 → 웨이퍼 집계 → 완료일 → 기준일 → 기록 → 다시 읽어 확인."""
+    """점검 → 웨이퍼 집계 → 완료일 → 기준일 → 기록 → 다시 읽어 확인"""
     process = load_input()
     wafers = wafer_table(process)
     days = daily_table(wafers)
@@ -282,7 +282,7 @@ def main() -> None:
     print(
         "  [확인 범위] 다시 연 파일의 핵심 지표와 개체 수만 확인했다."
     )
-    print("              차트와 그림의 모양은 엑셀에서 확인한다")
+    print("              차트와 그림의 모양은 엑셀에서 확인한다.")
     print("=" * 60)
 
 

@@ -15,11 +15,11 @@ from ax_settings import DATA_DIR
 from ax_text import pad
 
 BENCH_DIR = DATA_DIR / "bench"
-REPEAT = 5  # 적재를 반복해 가장 짧은 시간을 사용한다
+REPEAT = 5  # 적재를 반복해 가장 짧은 시간을 사용한다.
 
 
 def kib(df: pd.DataFrame) -> float:
-    """문자열 내용까지 포함한 메모리 사용량(KiB)."""
+    """문자열 내용까지 포함한 메모리 사용량(KiB)"""
     return df.memory_usage(deep=True).sum() / 1024
 
 
@@ -80,9 +80,9 @@ def report() -> None:
         print(f"  {pad(label, 20)}{pad(f'{c_ms:.1f}', 12)}{a_ms:.1f}")
     print("-" * 62)
     print(
-        "  [확인 범위] 시간은 실행 환경(CPU 코어 수 등)에 따라 다르다"
+        "  [확인 범위] 시간은 실행 환경(CPU 코어 수 등)에 따라 다르다."
     )
-    print("  500,000행은 측정용 복제 파일이며 분석에는 쓰지 않는다")
+    print("  500,000행은 측정용 복제 파일이며 분석에는 쓰지 않는다.")
     print("=" * 62)
 
 

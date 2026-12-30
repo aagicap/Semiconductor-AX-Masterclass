@@ -35,7 +35,7 @@ def show_slack_zero(frame: pd.DataFrame) -> None:
 
 
 def rmse(guess: pd.Series, truth: pd.Series) -> float:
-    """두 열의 평균 제곱근 오차."""
+    """두 열의 평균 제곱근 오차"""
     return float(np.sqrt(((guess - truth) ** 2).mean()))
 
 
@@ -72,7 +72,7 @@ def show_missing(frame: pd.DataFrame) -> None:
     print("-" * 62)
     print(f"  가림 검증 : 관측값 {lost}개를 가리고 복원 (시드 {SEED})")
     errors = mask_test(leak, SEED)
-    # 같은 값을 행 순서만 섞어 다시 보간한다
+    # 같은 값을 행 순서만 섞어 다시 보간한다.
     mixed = leak.sample(frac=1, random_state=SEED)
     mixed = mixed.reset_index(drop=True)
     mixed_error = mask_test(mixed, SEED)["선형 보간"]
@@ -106,8 +106,8 @@ def report() -> None:
     print(f"  {pad('표시 열을 더한 사본', 28)}{marked.shape[1]}열")
     print(f"  {pad('원본(바꾸지 않음)', 28)}{df.shape[1]}열")
     print(f"  {pad('표시된 행', 28)}{count}행")
-    print("  [확인 범위] 기록 형식·키·관계만 점검했다")
-    print("  센서값이 정상 범위인지는 이 점검에 포함되지 않는다")
+    print("  [확인 범위] 기록 형식·키·관계만 점검했다.")
+    print("  센서값이 정상 범위인지는 이 점검에 포함되지 않는다.")
     print("=" * 62)
 
 

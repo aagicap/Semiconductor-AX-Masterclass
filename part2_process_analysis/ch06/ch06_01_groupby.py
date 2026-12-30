@@ -20,7 +20,7 @@ def wafer_equipment(df: pd.DataFrame) -> pd.DataFrame:
     한 웨이퍼에 장비가 둘 이상이면 멈춘다."""
     pairs = df[WAFER_KEY + ["Equipment_ID"]].drop_duplicates()
     if pairs.duplicated(WAFER_KEY).any():
-        raise ValueError("한 웨이퍼에 둘 이상의 Equipment_ID가 있다")
+        raise ValueError("한 웨이퍼에 둘 이상의 Equipment_ID가 있다.")
     return pairs
 
 
@@ -45,7 +45,7 @@ def by_lot_equipment(df: pd.DataFrame) -> pd.DataFrame:
         wafers=("Wafer_ID", "nunique"),
         rate=("Pass_Fail", fail_rate),
     )
-    return table.unstack("Equipment_ID")  # 장비를 열 방향으로 펼친다
+    return table.unstack("Equipment_ID")  # 장비를 열 방향으로 펼친다.
 
 
 def report() -> None:
@@ -89,8 +89,8 @@ def report() -> None:
             f"      {a}     {r['ETCHER_B']:5.1f}%"
         )
     print("-" * 62)
-    print("  [확인 범위] : 장비·로트별 구성과 불량률만 집계했다")
-    print("  불량이 생긴 원인은 판단하지 않았다")
+    print("  [확인 범위] : 장비·로트별 구성과 불량률만 집계했다.")
+    print("  불량이 생긴 원인은 판단하지 않았다.")
     print("=" * 62)
 
 

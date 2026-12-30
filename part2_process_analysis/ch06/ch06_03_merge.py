@@ -29,7 +29,7 @@ RENAME = {
     "operating_freq": "Operating_Freq",
     "alarm": "Alarm",
 }
-# 공정 데이터(제조 관측·결과) 열. Voltage는 설계 리포트에 없어 여기서 다루지 않는다
+# 공정 데이터 열. Voltage는 설계 리포트에 없어 다루지 않는다.
 PROCESS_COLUMNS = [
     "Timestamp",
     "Equipment_ID",
@@ -132,7 +132,7 @@ def show_wrong_keys(
         )
     except MergeError as error:
         print("  validate가 웨이퍼 키 병합을 멈춤: MergeError")
-        head = str(error).splitlines()[0]  # 중복 행 목록은 뺀다
+        head = str(error).splitlines()[0]  # 중복 행 목록은 뺀다.
         for part in head.split("; "):
             print(f"    {part}")
 
@@ -182,13 +182,13 @@ def report() -> None:
     print("-" * 62)
     show_wrong_keys(csv, design, process)
     print("-" * 62)
-    saved = merged.drop(columns="_merge")  # 검증용 열은 저장하지 않는다
+    saved = merged.drop(columns="_merge")  # 검증 열은 저장하지 않는다.
     OUT_PATH.parent.mkdir(exist_ok=True)
     saved.to_csv(OUT_PATH, index=False)
     print(f"  저장 경로 : {OUT_PATH.relative_to(REPO_ROOT)}")
     print(f"  저장 크기 : {len(saved)}행 {saved.shape[1]}열")
-    print("  [확인 범위] : 키의 짝과 값의 일치만 확인했다")
-    print("  설계 값과 공정 값의 관계는 판단하지 않았다")
+    print("  [확인 범위] : 키의 짝과 값의 일치만 확인했다.")
+    print("  설계 값과 공정 값의 관계는 판단하지 않았다.")
     print("=" * 62)
 
 

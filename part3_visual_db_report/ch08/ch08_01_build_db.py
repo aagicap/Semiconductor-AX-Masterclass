@@ -82,7 +82,7 @@ def verify(con: sqlite3.Connection) -> bool:
 
 def report() -> None:
     """기존 파일을 지우고 새로 만든 뒤 대조 결과를 출력한다."""
-    ANALYSIS_DB.unlink(missing_ok=True)  # 8.1절은 전체를 새로 만든다
+    ANALYSIS_DB.unlink(missing_ok=True)  # 8.1절은 전체를 새로 만든다.
     con = connect(ANALYSIS_DB)
     try:
         n_design, n_process = build(con)
@@ -96,13 +96,13 @@ def report() -> None:
         print("-" * 56)
         ok = verify(con)
     finally:
-        con.close()  # 트랜잭션과 별개로 연결은 직접 닫는다
+        con.close()  # 트랜잭션과 별개로 연결은 직접 닫는다.
     print("-" * 56)
     size = ANALYSIS_DB.stat().st_size / 1024
     path = ANALYSIS_DB.relative_to(REPO_ROOT).as_posix()
     print(f"  파일 {path} ({size:,.0f} KB)")
     print(f"  [판정] {'PASS' if ok else 'FAIL'}")
-    print("  [확인 범위] 행 수·NULL·키 연결만 대조했다")
+    print("  [확인 범위] 행 수·NULL·키 연결만 대조했다.")
     print("=" * 56)
 
 

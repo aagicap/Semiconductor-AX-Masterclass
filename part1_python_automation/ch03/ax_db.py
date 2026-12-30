@@ -1,6 +1,6 @@
 """
 ax_db.py
-8장 이후 실습이 함께 쓰는 분석 데이터베이스(SQLite) 스키마와 변환 함수.
+8장 이후 실습이 함께 쓰는 분석 데이터베이스(SQLite) 스키마와 변환 함수
 열 이름은 통합 CSV와 같게 둔다. 불러오기만 해서는 파일을 만들지 않는다.
 """
 
@@ -18,13 +18,13 @@ ANALYSIS_DB = DB_DIR / "alphachip_analysis.db"  # 8.1·8.2절
 ETL_DB = DB_DIR / "alphachip_etl.db"  # 8.3절 증분 적재
 DESIGN_DIR = DATA_DIR / "parsed_engine"  # 3.3절 설계 자산
 
-# 설계 조건과 설계 분석 결과. Voltage는 통합 CSV에서 가져온다
+# 설계 조건과 설계 분석 결과. Voltage는 통합 CSV에서 가져온다.
 DESIGN_COLUMNS = [
     "Lot_ID", "Wafer_ID", "Die_X", "Die_Y", "Voltage",
     "Path_ID", "Worst_Slack", "Leakage_Power", "Operating_Freq",
     "Alarm",
 ]  # fmt: skip
-# 제조 관측과 결과. 순수 센서 테이블이 아니라 판정까지 담는다
+# 제조 관측과 결과. 순수 센서 테이블이 아니라 판정까지 담는다.
 PROCESS_COLUMNS = [
     "Lot_ID", "Wafer_ID", "Die_X", "Die_Y", "Timestamp",
     "Equipment_ID", "Chamber_Temp", "Pressure", "Gas_Flow",
@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS design_die (
     Voltage        REAL    NOT NULL,
     Path_ID        TEXT    NOT NULL,
     Worst_Slack    REAL    NOT NULL,
-    Leakage_Power  REAL,               -- 결측은 NULL로 둔다
+    Leakage_Power  REAL,               -- 결측은 NULL로 둔다.
     Operating_Freq REAL    NOT NULL,
     Alarm          TEXT,               -- 경고가 없으면 NULL
     PRIMARY KEY (Lot_ID, Wafer_ID, Die_X, Die_Y)
@@ -142,7 +142,7 @@ def design_table(
     )
     unmatched = int((table["_merge"] != "both").sum())
     if unmatched:
-        raise ValueError(f"짝이 없는 키가 {unmatched}개 있다")
+        raise ValueError(f"짝이 없는 키가 {unmatched}개 있다.")
     return table[DESIGN_COLUMNS]
 
 

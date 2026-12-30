@@ -18,11 +18,11 @@ from ax_stats import wafer_summary
 from ax_text import pad
 
 OUT_PATH = REPORT_DIR / "ch09_02_wafer_report.xlsx"
-# 교육용 경고 기준. 웨이퍼별 불량률이 이 값 이상이면 "해당"이다
+# 교육용 경고 기준. 웨이퍼별 불량률이 이 값 이상이면 "해당"이다.
 WARN_RATE = 0.20
 WARN_FILL = PatternFill("solid", fgColor="F8D7DA")
 
-# 요약 열 이름 → 시트 머리 행. 식별자 열은 그대로 둔다
+# 요약 열 이름 → 시트 머리 행. 식별자 열은 그대로 둔다.
 WAFER_NAMES = {
     "dies": "다이 수",
     "fails": "불량 수",
@@ -58,7 +58,7 @@ def read_tables() -> tuple[pd.DataFrame, pd.DataFrame, dict]:
         con.close()
     if process.empty:
         raise RuntimeError(
-            "process_die에 행이 없다. 8.3절 배치를 먼저 적재한다"
+            "process_die에 행이 없다. 8.3절 배치를 먼저 적재한다."
         )
     return process, design, {"fails": fails, "nulls": nulls}
 
@@ -92,7 +92,7 @@ def write(tables: dict[str, pd.DataFrame]) -> None:
 
 def compare(name: str, written: pd.DataFrame) -> pd.DataFrame:
     """저장한 시트를 다시 읽어 값과 빈 셀 위치를 기록 전 표와 맞춘다."""
-    back = pd.read_excel(  # 식별자는 문자열로 읽는다
+    back = pd.read_excel(  # 식별자는 문자열로 읽는다.
         OUT_PATH,
         sheet_name=name,
         dtype={"Lot_ID": str, "Wafer_ID": str},
@@ -121,7 +121,7 @@ def report(back: dict[str, pd.DataFrame], sql: dict) -> None:
 
 
 def main() -> None:
-    """조회 → 요약 → 기록 → 다시 읽어 대조."""
+    """조회 → 요약 → 기록 → 다시 읽어 대조"""
     process, design, sql = read_tables()
     tables = {
         "웨이퍼별 요약": wafer_table(process),
@@ -134,13 +134,13 @@ def main() -> None:
     print("=" * 56)
     print(f"  저장: {OUT_PATH.relative_to(REPO_ROOT).as_posix()}")
     print(f"  {pad('시트', 16)}   행 수   열 수  대조")
-    # 다르면 compare()가 AssertionError로 멈춘다
+    # 다르면 compare()가 AssertionError로 멈춘다.
     back = {
         name: compare(name, frame) for name, frame in tables.items()
     }
     report(back, sql)
     print("  [확인 범위] 값과 빈 셀 위치는 기록 전 표와 대조했다.")
-    print("              SQL 값은 출력만 했고, 서식은 보지 않았다")
+    print("              SQL 값은 출력만 했고, 서식은 보지 않았다.")
     print("=" * 56)
 
 

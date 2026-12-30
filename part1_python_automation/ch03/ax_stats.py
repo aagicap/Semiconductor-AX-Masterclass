@@ -1,6 +1,6 @@
 """
 ax_stats.py
-6장 이후 실습이 함께 쓰는 불량률과 공정능력지수 계산 함수.
+6장 이후 실습이 함께 쓰는 불량률과 공정능력지수 계산 함수
 9장부터는 웨이퍼 단위 요약도 여기서 만든다.
 """
 
@@ -48,7 +48,7 @@ def wafer_summary(process: pd.DataFrame) -> pd.DataFrame:
         )
         .reset_index()
     )
-    if (out["equipments"] > 1).any():  # 장비는 웨이퍼 단위로 배정된다
-        raise ValueError("장비가 둘 이상 기록된 웨이퍼가 있다")
+    if (out["equipments"] > 1).any():  # 장비는 웨이퍼 단위로 배정된다.
+        raise ValueError("장비가 둘 이상 기록된 웨이퍼가 있다.")
     out.insert(6, "fail_ratio", out["fails"] / out["dies"])
     return out.drop(columns="equipments")

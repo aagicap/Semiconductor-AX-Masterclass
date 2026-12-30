@@ -14,10 +14,10 @@ from ax_settings import DATA_DIR
 
 REPORT_DIR = DATA_DIR / "processed" / "reports"
 
-# 값의 종류별 표시 형식. 값은 숫자로 두고 보이는 모양만 정한다
+# 값의 종류별 표시 형식. 값은 숫자로 두고 보이는 모양만 정한다.
 FORMATS = {
     "count": "#,##0",  # 다이 수, 불량 수
-    "rate": "0.0%",  # 비율. 0.2는 20.0%로 보인다
+    "rate": "0.0%",  # 비율. 0.2는 20.0%로 보인다.
     "value": "0.00",  # 측정·분석 값
     "value3": "0.000",  # 슬랙처럼 셋째 자리까지 보는 값
     "time": "yyyy-mm-dd hh:mm",  # 관측 시각
@@ -41,10 +41,10 @@ def write_table(
     """머리 행과 데이터 행을 쓰고, 열마다 같은 형식을 입힌다.
     kinds는 열마다 FORMATS의 키 하나를 고른다."""
     if len(headers) != len(kinds):
-        raise ValueError("머리 행과 형식의 열 수가 다르다")
+        raise ValueError("머리 행과 형식의 열 수가 다르다.")
     for n, values in enumerate(rows, start=1):
         if len(values) != len(kinds):
-            raise ValueError(f"{n}번째 데이터 행의 열 수가 다르다")
+            raise ValueError(f"{n}번째 데이터 행의 열 수가 다르다.")
     for col, name in enumerate(headers, start=1):
         cell = ws.cell(row=start_row, column=col, value=name)
         cell.font = HEADER_FONT
@@ -70,7 +70,7 @@ def apply_formats(
     """이미 기록된 표에 머리 행 스타일과 열별 표시 형식을 입힌다.
     셀 값은 바꾸지 않는다. to_excel()로 쓴 시트에 쓴다."""
     if ws.max_column != len(kinds):
-        raise ValueError("시트와 형식의 열 수가 다르다")
+        raise ValueError("시트와 형식의 열 수가 다르다.")
     for cell in ws[header_row]:
         cell.font = HEADER_FONT
         cell.fill = HEADER_FILL

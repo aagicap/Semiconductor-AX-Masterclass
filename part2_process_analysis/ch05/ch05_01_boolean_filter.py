@@ -9,7 +9,7 @@ import pandas as pd
 from ax_frame import load_dataset
 from ax_text import pad
 
-# 관찰 범위(15.0 ± 1.5 mTorr). 검증 규격도 관리 한계도 아니다
+# 관찰 범위(15.0 ± 1.5 mTorr). 검증 규격도 관리 한계도 아니다.
 CENTER, MARGIN = 15.0, 1.5
 LOW, HIGH = CENTER - MARGIN, CENTER + MARGIN
 SHOW = ["Timestamp", "Lot_ID", "Wafer_ID", "Die_X", "Die_Y", "Pressure"]
@@ -65,8 +65,8 @@ def report() -> None:
         f"  표시 열을 더한 사본 {marked.shape[1]}열"
         f" / 원본 {df.shape[1]}열"
     )
-    print("  [확인 범위] : 범위 밖인 기록을 골라 표시만 했다")
-    print("  규격 위반이나 공정 이상 여부는 판단하지 않았다")
+    print("  [확인 범위] : 범위 밖인 기록을 골라 표시만 했다.")
+    print("  규격 위반이나 공정 이상 여부는 판단하지 않았다.")
     print("=" * 62)
 
 

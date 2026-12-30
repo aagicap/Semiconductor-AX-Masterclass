@@ -2,7 +2,7 @@
 ch08_02_query_index.py  (8.2절)
 8.1절의 분석 데이터베이스에 SQL로 질문하고, 인덱스를 만들기 전후의
 실행 계획과 조회 시간을 비교한다.
-실행 위치: 저장소 루트 (먼저 ch08_01_build_db.py를 실행한다)
+실행 위치: 저장소 루트 (먼저 ch08_01_build_db.py를 실행한다).
 """
 
 import sqlite3
@@ -15,7 +15,7 @@ from ax_frame import load_dataset
 from ax_stats import fail_rate
 from ax_text import pad
 
-# ① 로트별 불량률. 6.1절의 groupby()와 같은 질문이다
+# ① 로트별 불량률. 6.1절의 groupby()와 같은 질문이다.
 LOT_SQL = """
 SELECT Lot_ID,
        COUNT(*)                 AS dies,
@@ -25,7 +25,7 @@ FROM process_die
 GROUP BY Lot_ID
 ORDER BY Lot_ID
 """
-# ② 두 테이블을 네 열 키로 잇고 장비별로 묶는다
+# ② 두 테이블을 네 열 키로 잇고 장비별로 묶는다.
 JOIN_SQL = """
 SELECT p.Equipment_ID,
        COUNT(*)                 AS dies,
@@ -35,7 +35,7 @@ FROM design_die AS d
 JOIN process_die AS p USING (Lot_ID, Wafer_ID, Die_X, Die_Y)
 GROUP BY p.Equipment_ID
 """
-# ③ 장비와 기간 조건. 값은 ?로 넘기고 기간은 [시작, 끝)으로 연다
+# ③ 장비와 기간 조건. 값은 ?로 넘기고 기간은 [시작, 끝)으로 연다.
 RANGE_SQL = """
 SELECT COUNT(*), AVG(Chamber_Temp), SUM(Pass_Fail = 0)
 FROM process_die
@@ -56,7 +56,7 @@ def plan(con: sqlite3.Connection, sql: str, params=()) -> str:
 
 
 def used_kb(con: sqlite3.Connection) -> float:
-    """빈 페이지를 뺀, 실제로 쓰는 데이터베이스 크기(KB)."""
+    """빈 페이지를 뺀, 실제로 쓰는 데이터베이스 크기(KB)"""
     pages = con.execute("PRAGMA page_count").fetchone()[0]
     free = con.execute("PRAGMA freelist_count").fetchone()[0]
     size = con.execute("PRAGMA page_size").fetchone()[0]
@@ -97,7 +97,7 @@ def show_queries(con: sqlite3.Connection) -> None:
 
 def show_index(con: sqlite3.Connection) -> None:
     """인덱스 전후의 실행 계획, 조회 시간, 사용 크기를 비교한다."""
-    with con:  # 다시 실행해도 같은 비교가 되도록 먼저 지운다
+    with con:  # 다시 실행해도 같은 비교가 되도록 먼저 지운다.
         con.execute("DROP INDEX IF EXISTS idx_process_equipment_ts")
     size0 = used_kb(con)
     before = plan(con, RANGE_SQL, RANGE_PARAMS)
@@ -110,7 +110,7 @@ def show_index(con: sqlite3.Connection) -> None:
     for label, text in [("전", before), ("후", after)]:
         head, _, cond = text.partition(" (")
         print(f"  ③의 실행 계획({label}) {head}")
-        if cond:  # 인덱스로 좁힌 조건은 다음 줄에 적는다
+        if cond:  # 인덱스로 좁힌 조건은 다음 줄에 적는다.
             print(f"{' ' * 22}({cond}")
     print(
         f"  {pad('1회 조회 시간(ms, 참고)', 26)}"
@@ -132,7 +132,7 @@ def report() -> None:
     if not ANALYSIS_DB.exists():
         raise FileNotFoundError(
             "분석 데이터베이스가 없다. "
-            "ch08_01_build_db.py를 먼저 실행한다"
+            "ch08_01_build_db.py를 먼저 실행한다."
         )
     con = connect(ANALYSIS_DB)
     try:
@@ -145,8 +145,8 @@ def report() -> None:
     finally:
         con.close()
     print("-" * 64)
-    print("  [확인 범위] 실행 계획과 이 환경의 조회 시간만 비교했다")
-    print("  시간은 실행 환경에 따라 다르다")
+    print("  [확인 범위] 실행 계획과 이 환경의 조회 시간만 비교했다.")
+    print("  시간은 실행 환경에 따라 다르다.")
     print("=" * 64)
 
 

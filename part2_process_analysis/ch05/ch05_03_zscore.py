@@ -21,7 +21,7 @@ def zscore(series: pd.Series) -> pd.Series:
 
 def sigma_share(series: pd.Series) -> list[float]:
     """±1σ, ±2σ, ±3σ 안에 든 값의 비율(%)을 돌려준다."""
-    z = zscore(series).abs().dropna()  # 관측값으로만 계산한다
+    z = zscore(series).abs().dropna()  # 관측값으로만 계산한다.
     return [float((z <= k).mean() * 100) for k in (1, 2, 3)]
 
 
@@ -87,8 +87,8 @@ def report() -> None:  # pylint: disable=too-many-locals
         f"  표시 열을 더한 사본 {marked.shape[1]}열"
         f" / 원본 {df.shape[1]}열"
     )
-    print("  [확인 범위] : 값의 통계적 거리만 계산했다")
-    print("  표시된 값이 공정 이상인지는 판단하지 않았다")
+    print("  [확인 범위] : 값의 통계적 거리만 계산했다.")
+    print("  표시된 값이 공정 이상인지는 판단하지 않았다.")
     print("=" * 62)
 
 

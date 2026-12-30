@@ -29,7 +29,7 @@ from ax_db import (
 from ax_frame import KEY_COLUMNS, load_dataset
 from ax_text import pad
 
-# 입고 배치. Timestamp의 달력 날짜와 섞이지 않게 배치 이름으로 부른다
+# 입고 배치. Timestamp의 달력 날짜와 섞이지 않게 배치 이름으로 부른다.
 BATCHES = {
     "batch_1": [f"LOT_{i:02d}" for i in range(8)],
     "batch_2": ["LOT_08", "LOT_09"],
@@ -74,14 +74,14 @@ def transform(
     core: pd.DataFrame, design: pd.DataFrame, fail_lot: str | None
 ) -> tuple[list[tuple], list[tuple]]:
     """짝·경고 대응을 확인하고 적재할 행으로 바꾼다."""
-    dtab = design_table(core, design)  # 짝이 없으면 여기서 멈춘다
+    dtab = design_table(core, design)  # 짝이 없으면 여기서 멈춘다.
     ptab = process_table(core).copy()
     warn = dtab.set_index(KEY_COLUMNS)["Alarm"].eq("GAS_FLOW_WARN")
     code = ptab.set_index(KEY_COLUMNS)["Error_Code"].eq("ERR-G202")
     mismatch = int((warn.sort_index() != code.sort_index()).sum())
     if mismatch:
         raise ValueError(f"경고와 에러 코드가 다른 행 {mismatch}개")
-    if fail_lot:  # 실패 실험: 메모리의 사본 한 행만 바꾼다
+    if fail_lot:  # 실패 실험: 메모리의 사본 한 행만 바꾼다.
         row = ptab.index[ptab["Lot_ID"] == fail_lot][0]
         ptab.loc[row, "Pass_Fail"] = 2
     return to_rows(dtab), to_rows(ptab)
@@ -132,12 +132,12 @@ def record_failure(con, name: str, attempted: int, error: Exception):
 
 
 def now() -> str:
-    """적재 시각. 데이터의 Timestamp와 같은 ISO 8601 형식."""
+    """적재 시각. 데이터의 Timestamp와 같은 ISO 8601 형식"""
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
 def count(con, sql: str) -> int:
-    """행 하나, 열 하나를 돌려주는 집계 질문의 값."""
+    """행 하나, 열 하나를 돌려주는 집계 질문의 값"""
     return con.execute(sql).fetchone()[0]
 
 
@@ -179,7 +179,7 @@ def main() -> None:
     parser.add_argument(
         "--reset",
         action="store_true",
-        help="ETL 데이터베이스를 지우고 시작한다",
+        help="ETL 데이터베이스를 지우고 시작한다.",
     )
     args = parser.parse_args()
     if args.reset:
@@ -203,13 +203,13 @@ def main() -> None:
     except (ValueError, sqlite3.IntegrityError) as error:
         record_failure(con, args.batch, attempted, error)
         print(f"  [FAIL] {type(error).__name__}: {error}")
-        print("         배치 전체를 취소했다")
+        print("         배치 전체를 취소했다.")
     try:
         print("-" * 60)
         summary(con)
     finally:
         con.close()
-    print("  [확인 범위] 행 수·키 연결·NULL·적재 이력만 확인했다")
+    print("  [확인 범위] 행 수·키 연결·NULL·적재 이력만 확인했다.")
     print("=" * 60)
 
 

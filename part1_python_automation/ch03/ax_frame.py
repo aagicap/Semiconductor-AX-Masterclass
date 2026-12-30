@@ -44,7 +44,7 @@ def load_dataset(path: Path = CSV_PATH) -> pd.DataFrame:
     )
 
 
-# 4.3 무결성 점검 기준. 데이터 명세가 정한 값만 사용한다
+# 4.3 무결성 점검 기준. 데이터 명세가 정한 값만 사용한다.
 COLUMNS = [
     "Timestamp", "Lot_ID", "Wafer_ID", "Die_X", "Die_Y",
     "Equipment_ID", "Path_ID", "Voltage", "Chamber_Temp",
@@ -61,7 +61,7 @@ INTERVAL = pd.Timedelta(minutes=5)  # 수집 간격
 def check_integrity(frame: pd.DataFrame) -> list[tuple[str, str, int]]:
     """형식·키·관계를 점검해 (단계, 항목, 어긋난 수)를 돌려준다."""
     absent = [c for c in COLUMNS if c not in frame.columns]
-    if absent:  # 열이 빠지면 나머지 점검을 할 수 없다
+    if absent:  # 열이 빠지면 나머지 점검을 할 수 없다.
         return [("형식", "필수 열 16개 중 빠진 열", len(absent))]
     lost = frame.drop(columns=list(MISSING_ALLOWED)).isna().any(axis=1)
     planned = sum(
@@ -75,7 +75,7 @@ def check_integrity(frame: pd.DataFrame) -> list[tuple[str, str, int]]:
     code = ~frame["Error_Code"].isin(ERROR_CODES)
     wafers = frame[["Lot_ID", "Wafer_ID"]].value_counts()
     n_lots = int(frame["Lot_ID"].nunique())
-    n_wafers = int((wafers > 0).sum())  # 범주형은 빈 조합도 센다
+    n_wafers = int((wafers > 0).sum())  # 범주형은 빈 조합도 센다.
     short = int((wafers != DIES_PER_WAFER).sum())
     dup = frame.duplicated(KEY_COLUMNS)
     gap = frame["Timestamp"].diff().dropna() != INTERVAL

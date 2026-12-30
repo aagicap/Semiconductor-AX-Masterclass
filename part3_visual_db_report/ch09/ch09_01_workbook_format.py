@@ -40,9 +40,9 @@ def fetch_lots() -> list[tuple]:
         rows = con.execute(LOT_SQL).fetchall()
     finally:
         con.close()
-    if not rows:  # 빈 데이터베이스로 빈 리포트를 만들지 않는다
+    if not rows:  # 빈 데이터베이스로 빈 리포트를 만들지 않는다.
         raise RuntimeError(
-            "ETL 데이터베이스가 비어 있다. 8.3절 배치를 먼저 적재한다"
+            "ETL 데이터베이스가 비어 있다. 8.3절 배치를 먼저 적재한다."
         )
     parse = datetime.fromisoformat
     return [
@@ -66,7 +66,7 @@ def build(rows: list[tuple]) -> Workbook:
     ws = wb.create_sheet("로트별 요약")
     write_table(ws, HEADERS, rows, KINDS)
     set_widths(ws, WIDTHS)
-    ws.freeze_panes = "B2"  # 머리 행과 Lot_ID 열을 고정한다
+    ws.freeze_panes = "B2"  # 머리 행과 Lot_ID 열을 고정한다.
     return wb
 
 
@@ -84,7 +84,7 @@ def verify(path) -> None:
 
 
 def main() -> None:
-    """조회 → 워크북 작성 → 저장 → 다시 열어 확인."""
+    """조회 → 워크북 작성 → 저장 → 다시 열어 확인"""
     rows = fetch_lots()
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     build(rows).save(OUT_PATH)
@@ -93,7 +93,7 @@ def main() -> None:
     print("=" * 50)
     print(f"  저장: {OUT_PATH.relative_to(REPO_ROOT).as_posix()}")
     verify(OUT_PATH)
-    print("  [확인 범위] 시트 구조·형식·값의 자료형만 확인했다")
+    print("  [확인 범위] 시트 구조·형식·값의 자료형만 확인했다.")
     print("=" * 50)
 
 

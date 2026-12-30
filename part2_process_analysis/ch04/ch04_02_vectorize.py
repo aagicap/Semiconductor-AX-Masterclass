@@ -16,7 +16,7 @@ from ax_settings import DATA_DIR, THRESHOLD
 from ax_text import pad
 
 BENCH_PATH = DATA_DIR / "bench" / "integrated_x100.csv"
-REPEAT = 5  # 반복 측정 횟수. 가장 짧은 값을 사용한다
+REPEAT = 5  # 반복 측정 횟수. 가장 짧은 값을 사용한다.
 
 
 def by_iterrows(frame: pd.DataFrame, limit: float) -> pd.Series:
@@ -130,7 +130,7 @@ def report() -> None:
     print(f"  관찰 기준 : 슬랙 {THRESHOLD} ns 미만")
     for name, value in counts.items():
         print(f"  {pad(name, 12)}위험 {value:,}건")
-    verdict = "모두 같다" if same else "서로 다르다"
+    verdict = "모두 같다." if same else "서로 다르다."
     print(f"  세 방법의 판정 결과는 {verdict}")
     print("-" * 62)
 
@@ -140,7 +140,7 @@ def report() -> None:
     else:
         big = None
         print(
-            "  (500,000행 파일이 없다. 4.1절 스크립트를 먼저 실행한다)"
+            "  (500,000행 파일이 없다. 4.1절 스크립트를 먼저 실행한다)."
         )
     for name, func in (
         ("iterrows", by_iterrows),
@@ -148,9 +148,9 @@ def report() -> None:
         ("벡터화", by_vector),
     ):
         small_ms = best_run_ms(func, df, THRESHOLD, REPEAT)
-        big_ms = None  # 파일이 없으면 재지 않는다
+        big_ms = None  # 파일이 없으면 재지 않는다.
         if big is not None:
-            # 500,000행 반복문은 수 초가 걸리므로 한 번만 잰다
+            # 500,000행 반복문은 수 초가 걸리므로 한 번만 잰다.
             big_n = 1 if name == "iterrows" else REPEAT
             big_ms = best_run_ms(func, big, THRESHOLD, big_n)
         print(
@@ -158,7 +158,7 @@ def report() -> None:
             f"{'-' if big_ms is None else f'{big_ms:,.2f}'}"
         )
     print(f"  [확인 범위] {REPEAT}회 측정 중 최솟값")
-    print("  500,000행 iterrows만 1회. 시간은 실행 환경에 따라 다르다")
+    print("  500,000행 iterrows만 1회. 시간은 실행 환경에 따라 다르다.")
     print("-" * 62)
 
     show_columns(add_columns(df, THRESHOLD))
