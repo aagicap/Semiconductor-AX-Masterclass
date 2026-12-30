@@ -66,6 +66,12 @@ def show_wafers(wafers: pd.DataFrame) -> None:
             f"  {pad(str(name), 10)}n={len(part):<3}"
             f" 온도-유량 {tg:5.2f}  온도-불량률 {tr:5.2f}"
         )
+    c = wafers[["temp", "gas", "rate"]].corr()
+    tg, tr = c.loc["temp", "gas"], c.loc["temp", "rate"]
+    print(
+        f"  {pad('두 장비', 10)}n={len(wafers):<3}"
+        f" 온도-유량 {tg:5.2f}  온도-불량률 {tr:5.2f}"
+    )
 
 
 def show_bands(df: pd.DataFrame) -> None:
