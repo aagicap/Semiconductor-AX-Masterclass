@@ -20,10 +20,11 @@ from ax_plot import (
 from ax_settings import DATA_DIR
 from ax_stats import fail_rate
 from ax_text import pad
+from ch07_style import SLACK_CMAP, style_heatmap, style_violin
 
 FIG_DIR = DATA_DIR / "processed" / "figures"
 WAFER_KEY = ["Lot_ID", "Wafer_ID"]
-# 시각화용 구간. 결과를 보기 전에 정했고 규격·관리 한계가 아니다
+# 시각화용 구간. 결과를 보기 전에 정했고 규격·관리 한계가 아니다.
 VOLT_BINS = [-np.inf, 0.84, 0.98, 1.12, 1.26, np.inf]
 VOLT_LABELS = ["~0.84", "0.84~0.98", "0.98~1.12", "1.12~1.26", "1.26~"]
 TEMP_BINS = [-np.inf, 70, 75, 80, 85, np.inf]
@@ -51,7 +52,7 @@ def slack_grid(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def draw_violin(wafers: pd.DataFrame) -> plt.Figure:
-    """장비별 웨이퍼 수율 분포. 꼬리는 실제 범위에서 자른다."""
+    """장비별 웨이퍼 수율 분포. 곡선은 장비별 실제 최솟값과 최댓값에서 자른다."""
     fig, ax = plt.subplots(figsize=(PAGE_WIDTH, 4.2))
     order = list(EQUIPMENT_COLORS)
     sns.violinplot(
@@ -96,7 +97,7 @@ def draw_violin(wafers: pd.DataFrame) -> plt.Figure:
     ax.set_xticklabels([f"{n}\n(웨이퍼 {counts[n]}장)" for n in order])
     ax.set_xlabel("")
     ax.set_ylabel("웨이퍼 수율(%)")
-    ax.set_ylim(0, 102)  # 0~100%를 모두 보여 차이를 과장하지 않는다
+    ax.set_ylim(0, 102)  # 0~100%를 모두 보여 차이를 과장하지 않는다.
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
     return fig
@@ -109,7 +110,7 @@ def draw_heatmap(mean: pd.DataFrame) -> plt.Figure:
         mean.iloc[::-1],
         annot=True,
         fmt=".3f",
-        cmap="RdBu",
+        cmap=SLACK_CMAP,
         center=0,
         linewidths=1,
         linecolor="white",
@@ -133,6 +134,12 @@ def show_wafers(wafers: pd.DataFrame) -> None:
             f"  {pad(name, 12)}{len(y):>4}장 {y.min():6.1f}"
             f"  {y.median():7.1f} {y.max():6.1f}"
         )
+    b = wafers.loc[wafers["equipment"] == "ETCHER_B", "yield_pct"]
+    high, low = int((b >= 80).sum()), int((b <= 40).sum())
+    near = int(((b >= 60) & (b < 80)).sum())
+    mid = len(b) - high - low
+    print(f"  ETCHER_B 80% 이상 {high}장, 40% 초과 80% 미만 {mid}장, 40% 이하 {low}장")
+    print(f"  ETCHER_B 60% 이상 80% 미만 {near}장")
 
 
 def show_grid(title: str, table: pd.DataFrame, fmt: str) -> None:
@@ -160,15 +167,18 @@ def report() -> None:
     print("-" * 60)
     show_grid("  [3] 구간별 다이 수", count, "d")
     print(f"  가장 적은 칸 {int(count.min().min())}개 다이")
+    hot = df[df["Chamber_Temp"] > TEMP_BINS[1]]
+    etcher_a = int((hot["Equipment_ID"] == "ETCHER_A").sum())
+    print(f"  70℃ 초과 다이 {len(hot):,}개 중 ETCHER_A {etcher_a}개")
     print("-" * 60)
     for name, fig in (
-        ("ch07_02_violin.png", draw_violin(wafers)),
-        ("ch07_02_heatmap.png", draw_heatmap(mean)),
+        ("ch07_02_violin.png", style_violin(draw_violin(wafers))),
+        ("ch07_02_heatmap.png", style_heatmap(draw_heatmap(mean))),
     ):
         path = save_figure(fig, FIG_DIR / name)
         print(f"  그림 저장: {path.as_posix()}")
-    print("  [확인 범위] 구간별 평균과 다이 수만 집계했다")
-    print("  구간 경계는 시각화용이며 규격이 아니다")
+    print("  [확인 범위] : 구간별 평균과 다이 수만 집계했다.")
+    print("  구간 경계는 시각화용이며 규격이 아니다.")
     print("=" * 60)
 
 

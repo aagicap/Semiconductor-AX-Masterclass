@@ -1,7 +1,7 @@
 """
 ch07_01_trend.py  (7.1절)
 장비별 챔버 온도와 가스 유량을 같은 시간축의 두 Axes에 그린다.
-관측이 없는 날은 NaN으로 남겨 선이 그날을 건너뛰지 않게 한다.
+관측이 없는 날은 NaN으로 남겨, 그날 앞뒤를 선으로 잇지 않는다.
 실행 위치: 저장소 루트
 """
 
@@ -18,6 +18,7 @@ from ax_plot import (
 )
 from ax_settings import DATA_DIR
 from ax_text import pad
+from ch07_style import style_trend
 
 FIG_PATH = DATA_DIR / "processed" / "figures" / "ch07_01_trend.png"
 PANELS = [  # (열 이름, 세로축 이름)
@@ -108,11 +109,11 @@ def report() -> None:
     print("=" * 50)
     show_table(daily)
     print("-" * 50)
-    path = save_figure(draw(df, daily), FIG_PATH)
+    path = save_figure(style_trend(draw(df, daily)), FIG_PATH)
     print(f"  글꼴: {font}")
     print(f"  그림 저장: {path.as_posix()}")
-    print("  [확인 범위] 장비·날짜별 평균과 건수만 집계했다")
-    print("  관측 없는 날의 값은 채우지 않았다")
+    print("  [확인 범위] : 장비·날짜별 평균과 건수만 집계했다.")
+    print("  관측 없는 날의 값은 채우지 않았다.")
     print("=" * 50)
 
 
