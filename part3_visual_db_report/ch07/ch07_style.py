@@ -24,14 +24,14 @@ from matplotlib.transforms import Bbox, ScaledTranslation
 
 from ax_plot import EQUIPMENT_COLORS
 
-BG = "#F6F9FF"
+BG = "#FFFFFF"
 INK = "#14205C"
 SUB = "#4C5A85"
 GRID = "#E8EBF3"
 EDGE = "#9CC7FF"
 BADGE = "#6A35E8"
 NAVY = ["#1B2A6B", "#3550B5"]
-GLASS = ["#EAF3FF", "#FFFFFF"]
+GLASS = ["#FFFFFF", "#FFFFFF"]
 # 콕핏 패널의 카드 안쪽 여백(인치): 왼쪽, 아래, 오른쪽, 위
 INSETS = {
     1: (0.49, 0.30, 0.19, 0.46),
