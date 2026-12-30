@@ -36,7 +36,7 @@ def best_ms(path: Path, engine: Literal["c", "pyarrow"]) -> float:
 
 
 def make_bench_file(df: pd.DataFrame, times: int) -> Path:
-    """측정용으로 행을 복제한 CSV를 만든다. 분석에는 쓰지 않는다."""
+    """측정용으로 행을 복제한 CSV를 만든다. 분석에는 사용하지 않는다."""
     BENCH_DIR.mkdir(exist_ok=True)
     path = BENCH_DIR / f"integrated_x{times}.csv"
     if not path.exists():
@@ -82,7 +82,7 @@ def report() -> None:
     print(
         "  [확인 범위] 시간은 실행 환경(CPU 코어 수 등)에 따라 다르다."
     )
-    print("  500,000행은 측정용 복제 파일이며 분석에는 쓰지 않는다.")
+    print("  500,000행은 측정용 복제 파일이며 분석에는 사용하지 않는다.")
     print("=" * 62)
 
 

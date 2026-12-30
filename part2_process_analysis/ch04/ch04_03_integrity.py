@@ -31,7 +31,7 @@ def show_slack_zero(frame: pd.DataFrame) -> None:
     fails = int((odd["Pass_Fail"] == 0).sum())
     print(f"  불일치 행 : {len(odd)}행 (그중 불량 판정 {fails}행)")
     print(f"  슬랙 표시값이 -0.0인 행 : {negative_zero}행")
-    print("  판정 라벨은 고치지 않는다 (반올림 전 슬랙으로 판정)")
+    print("  판정 라벨은 고치지 않는다 (반올림 전 슬랙으로 판정).")
 
 
 def rmse(guess: pd.Series, truth: pd.Series) -> float:
