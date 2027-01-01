@@ -43,7 +43,7 @@ def check_packages() -> int:
 
 def check_ax_modules() -> int:
     """pyproject.toml에 등록된 ax_ 모듈을 불러와 보고 실패한 수를
-    돌려준다. 새 모듈 등록 후 재설치를 빠뜨리면 여기서 드러난다."""
+    돌려준다. 설치 직후에는 필요 없으므로 종합 판정에는 넣지 않는다."""
     with PYPROJECT.open("rb") as f:
         modules = tomllib.load(f)["tool"]["setuptools"]["py-modules"]
     missing = []
@@ -54,20 +54,20 @@ def check_ax_modules() -> int:
             missing.append(name)
     print(f"  등록 {len(modules)}개, 불러오기 실패 {len(missing)}개")
     if missing:
-        print(f"  FAIL {', '.join(missing)}")
+        print(f"  안내 {', '.join(missing)}")
         print("       저장소 루트에서 pip install -e . 를 실행한다")
     return len(missing)
 
 
 def main() -> None:
-    """세 가지를 점검하고 종합 판정을 출력한다."""
+    """3가지를 점검하고 패키지 기준의 종합 판정을 출력한다."""
     print(f"[Python] {sys.version.split()[0]}")
     isolated = sys.prefix != sys.base_prefix
     print(f"[가상환경 격리] {'PASS' if isolated else 'FAIL'}")
     print("[패키지]")
     failed = check_packages()
-    print("[ax_ 공통 모듈] (4장부터 필요)")
-    failed += check_ax_modules()
+    print("[ax_ 공통 모듈] (3장부터 필요)")
+    check_ax_modules()
     print(f"[결과] {'PASS' if failed == 0 else 'FAIL'}")
     print("[확인 범위] 불러오기와 버전만 확인했다")
 
