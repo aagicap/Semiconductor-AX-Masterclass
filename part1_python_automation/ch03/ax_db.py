@@ -24,7 +24,7 @@ DESIGN_COLUMNS = [
     "Path_ID", "Worst_Slack", "Leakage_Power", "Operating_Freq",
     "Alarm",
 ]  # fmt: skip
-# 제조 관측과 결과. 순수 센서 테이블이 아니라 판정까지 담는다.
+# 공정 데이터와 판정 결과. 순수 센서 테이블이 아니라 판정까지 담는다.
 PROCESS_COLUMNS = [
     "Lot_ID", "Wafer_ID", "Die_X", "Die_Y", "Timestamp",
     "Equipment_ID", "Chamber_Temp", "Pressure", "Gas_Flow",
@@ -114,7 +114,7 @@ def insert_sql(table: str, columns: list[str]) -> str:
 
 
 def load_design(design_dir: Path = DESIGN_DIR) -> pd.DataFrame:
-    """3.3절 JSON 자산의 레코드를 통합 CSV 열 이름의 표로 모은다."""
+    """3.3절 JSON 자산의 레코드를 통합 CSV 열 이름의 데이터프레임으로 모은다."""
     files = sorted(design_dir.glob("lot_*.json"))
     if not files:
         raise FileNotFoundError(f"설계 자산이 없다 : {design_dir}")
@@ -128,7 +128,7 @@ def load_design(design_dir: Path = DESIGN_DIR) -> pd.DataFrame:
 def design_table(
     core: pd.DataFrame, design: pd.DataFrame
 ) -> pd.DataFrame:
-    """설계 레코드에 통합 CSV의 Voltage(설계 분석 조건)를 붙인다.
+    """설계 데이터에 통합 CSV의 Voltage(설계 분석 조건)를 붙인다.
     validate는 키 중복을, _merge는 짝 누락을 확인한다."""
     volt = core[KEY_COLUMNS + ["Voltage"]].astype(
         {"Lot_ID": str, "Wafer_ID": str}
@@ -147,5 +147,5 @@ def design_table(
 
 
 def process_table(core: pd.DataFrame) -> pd.DataFrame:
-    """통합 CSV에서 제조 관측과 결과 열만 고른다."""
+    """통합 CSV에서 공정 데이터와 결과 열만 고른다."""
     return core[PROCESS_COLUMNS]

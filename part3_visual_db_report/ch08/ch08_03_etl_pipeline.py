@@ -1,9 +1,10 @@
 """
 ch08_03_etl_pipeline.py  (8.3절 미니 프로젝트 모범 답안)
-입고 배치 단위로 설계 자산(JSON)과 통합 CSV를 읽어 검증한 뒤 SQLite에
-적재한다. 같은 배치를 다시 실행해도 행이 늘지 않고, 배치 안에서 하나라도
-실패하면 그 배치 전체를 취소하고 실패 이력만 남긴다. 스키마 준비는
-배치보다 먼저 따로 확정하므로 첫 배치가 실패해도 테이블과 이력이 남는다.
+입고 배치 단위로 설계 데이터(JSON)와 통합 CSV를 읽어 검증한 뒤 SQLite에
+적재한다. 같은 배치를 다시 실행해도 행이 늘지 않고, 값이 달라진 행은
+수정한다. 배치 안에서 하나라도 실패하면 그 배치 전체를 취소하고 실패
+이력만 남긴다. 스키마 준비는 배치보다 먼저 따로 확정하므로 첫 배치가
+실패해도 테이블과 이력이 남는다.
 실행 위치: 저장소 루트
 실행 예: python part3_visual_db_report/ch08/ch08_03_etl_pipeline.py
          batch_1 --reset
@@ -41,6 +42,7 @@ CREATE TABLE IF NOT EXISTS etl_history (
     batch          TEXT    NOT NULL,
     rows_attempted INTEGER NOT NULL,
     rows_inserted  INTEGER NOT NULL,
+    rows_updated   INTEGER NOT NULL,
     status         TEXT    NOT NULL
         CHECK (status IN ('SUCCESS', 'FAILED')),
     message        TEXT
@@ -49,14 +51,18 @@ CREATE TABLE IF NOT EXISTS etl_history (
 
 
 def upsert_sql(table: str, columns: list[str]) -> str:
-    """기본 키가 겹치는 행만 건너뛰는 INSERT 문. 다른 제약 위반은
-    그대로 오류가 난다(INSERT OR IGNORE와 다른 점)."""
+    """새 키는 적재하고, 같은 키는 값이 다를 때 수정하는 SQL 문"""
     names = ", ".join(columns)
     marks = ", ".join("?" for _ in columns)
     keys = ", ".join(KEY_COLUMNS)
+    rest = [c for c in columns if c not in KEY_COLUMNS]
+    sets = ", ".join(f"{c} = excluded.{c}" for c in rest)
+    old = ", ".join(f"{table}.{c}" for c in rest)
+    new = ", ".join(f"excluded.{c}" for c in rest)
     return (
         f"INSERT INTO {table} ({names}) VALUES ({marks}) "
-        f"ON CONFLICT ({keys}) DO NOTHING"
+        f"ON CONFLICT ({keys}) DO UPDATE SET {sets} "
+        f"WHERE ({old}) IS NOT ({new})"
     )
 
 
@@ -71,7 +77,10 @@ def extract(lots: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def transform(
-    core: pd.DataFrame, design: pd.DataFrame, fail_lot: str | None
+    core: pd.DataFrame,
+    design: pd.DataFrame,
+    fail_lot: str | None,
+    fix_lot: str | None,
 ) -> tuple[list[tuple], list[tuple]]:
     """짝·경고 대응을 확인하고 적재할 행으로 바꾼다."""
     dtab = design_table(core, design)  # 짝이 없으면 여기서 멈춘다.
@@ -84,6 +93,9 @@ def transform(
     if fail_lot:  # 실패 실험: 메모리의 사본 한 행만 바꾼다.
         row = ptab.index[ptab["Lot_ID"] == fail_lot][0]
         ptab.loc[row, "Pass_Fail"] = 2
+    if fix_lot:  # 정정 실험: 메모리의 사본 값 1개만 바꾼다.
+        row = ptab.index[ptab["Lot_ID"] == fix_lot][0]
+        ptab.loc[row, "Chamber_Temp"] += 1.0
     return to_rows(dtab), to_rows(ptab)
 
 
@@ -94,10 +106,15 @@ def prepare(con) -> None:
         con.executescript(HISTORY_SCHEMA)
 
 
-def load(con, name, design, process) -> int:
-    """한 배치를 하나의 트랜잭션으로 적재하고 새로 들어간 행 수를
-    돌려준다. 성공 이력도 같은 트랜잭션 안에서 남긴다."""
+def load(con, name, design, process) -> tuple[int, int]:
+    """한 배치를 하나의 트랜잭션으로 적재하고 새로 적재한 행 수와
+    수정한 행 수를 돌려준다. 성공 이력도 같은 트랜잭션에 남긴다."""
+    total = (
+        "SELECT (SELECT COUNT(*) FROM design_die) "
+        "+ (SELECT COUNT(*) FROM process_die)"
+    )
     with con:
+        rows_before = count(con, total)
         before = con.total_changes
         con.executemany(
             upsert_sql("design_die", DESIGN_COLUMNS), design
@@ -105,14 +122,22 @@ def load(con, name, design, process) -> int:
         con.executemany(
             upsert_sql("process_die", PROCESS_COLUMNS), process
         )
-        inserted = con.total_changes - before
+        changed = con.total_changes - before
+        inserted = count(con, total) - rows_before
+        updated = changed - inserted
         con.execute(
             "INSERT INTO etl_history (started_at, batch, "
-            "rows_attempted, rows_inserted, status) "
-            "VALUES (?, ?, ?, ?, 'SUCCESS')",
-            (now(), name, len(design) + len(process), inserted),
+            "rows_attempted, rows_inserted, rows_updated, status) "
+            "VALUES (?, ?, ?, ?, ?, 'SUCCESS')",
+            (
+                now(),
+                name,
+                len(design) + len(process),
+                inserted,
+                updated,
+            ),
         )
-    return inserted
+    return inserted, updated
 
 
 def record_failure(con, name: str, attempted: int, error: Exception):
@@ -120,8 +145,8 @@ def record_failure(con, name: str, attempted: int, error: Exception):
     with con:
         con.execute(
             "INSERT INTO etl_history (started_at, batch, "
-            "rows_attempted, rows_inserted, status, message) "
-            "VALUES (?, ?, ?, 0, 'FAILED', ?)",
+            "rows_attempted, rows_inserted, rows_updated, status, "
+            "message) VALUES (?, ?, ?, 0, 0, 'FAILED', ?)",
             (
                 now(),
                 name,
@@ -147,7 +172,7 @@ def summary(con) -> None:
         ("design_die 행 수", "SELECT COUNT(*) FROM design_die"),
         ("process_die 행 수", "SELECT COUNT(*) FROM process_die"),
         (
-            "키로 이은 행 수",
+            "키로 병합한 행 수",
             "SELECT COUNT(*) FROM design_die JOIN process_die "
             "USING (Lot_ID, Wafer_ID, Die_X, Die_Y)",
         ),
@@ -159,15 +184,15 @@ def summary(con) -> None:
     ]
     for name, sql in checks:
         print(f"  {pad(name, 24)}{count(con, sql):>6}")
-    print("  적재 이력 (run, batch, 시도, 새로 들어간 행, 상태)")
+    print("  적재 이력 (run, batch, 시도, 신규, 수정, 상태)")
     for row in con.execute(
         "SELECT run_id, batch, rows_attempted, rows_inserted, "
-        "status "
+        "rows_updated, status "
         "FROM etl_history ORDER BY run_id"
     ):
         print(
             f"     {row[0]:>2}  {row[1]}  {row[2]:>5}  {row[3]:>5}"
-            f"  {row[4]}"
+            f"  {row[4]:>3}  {row[5]}"
         )
 
 
@@ -176,6 +201,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("batch", choices=list(BATCHES))
     parser.add_argument("--fail-lot", help="실패 실험용 로트 이름")
+    parser.add_argument("--fix-lot", help="정정 실험용 로트 이름")
     parser.add_argument(
         "--reset",
         action="store_true",
@@ -193,12 +219,14 @@ def main() -> None:
     print("=" * 60)
     try:
         core, design = extract(lots)
-        drows, prows = transform(core, design, args.fail_lot)
+        drows, prows = transform(
+            core, design, args.fail_lot, args.fix_lot
+        )
         attempted = len(drows) + len(prows)
-        inserted = load(con, args.batch, drows, prows)
+        inserted, updated = load(con, args.batch, drows, prows)
         print(
-            f"  [PASS] 적재 시도 {attempted:,}행, 새로 들어간 행 "
-            f"{inserted:,}행"
+            f"  [PASS] 적재 시도 {attempted:,}행, 신규 "
+            f"{inserted:,}행, 수정 {updated:,}행"
         )
     except (ValueError, sqlite3.IntegrityError) as error:
         record_failure(con, args.batch, attempted, error)
