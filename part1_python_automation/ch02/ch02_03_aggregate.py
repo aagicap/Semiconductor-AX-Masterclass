@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 
 from ch02_02_log_parse import LOG_DIR, PATTERN, parse_file
 
-THRESHOLD = 0.05  # 교육용 관찰 기준. 실제 규격이 아니다.
+THRESHOLD = 0.05  # 실습용 관찰 기준. 실제 규격이 아니다.
 
 
 def pad(text: str, width: int) -> str:

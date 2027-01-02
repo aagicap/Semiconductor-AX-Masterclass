@@ -11,7 +11,7 @@ from datetime import datetime
 from ch02_02_log_parse import LOG_DIR, PATTERN, parse_file
 
 OUT_DIR = LOG_DIR.parent / "parsed"
-THRESHOLD = 0.05  # 교육용 관찰 기준. 실제 규격이 아니다.
+THRESHOLD = 0.05  # 실습용 관찰 기준. 실제 규격이 아니다.
 
 
 def summarize(records: list[dict]) -> dict:
