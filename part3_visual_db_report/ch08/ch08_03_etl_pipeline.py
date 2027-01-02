@@ -167,7 +167,7 @@ def count(con, sql: str) -> int:
 
 
 def summary(con) -> None:
-    """테이블별 행 수, 키 연결, 결측, 적재 이력을 출력한다."""
+    """테이블별 행 수, 병합 행 수, 결측, 적재 이력을 출력한다."""
     checks = [
         ("design_die 행 수", "SELECT COUNT(*) FROM design_die"),
         ("process_die 행 수", "SELECT COUNT(*) FROM process_die"),
@@ -237,7 +237,7 @@ def main() -> None:
         summary(con)
     finally:
         con.close()
-    print("  [확인 범위] 행 수·키 연결·NULL·적재 이력만 확인했다.")
+    print("  [확인 범위] 행 수·병합 행 수·NULL·적재 이력만 확인했다.")
     print("=" * 60)
 
 
