@@ -87,7 +87,8 @@ def report() -> None:
     try:
         n_design, n_process = build(con)
         print("=" * 60)
-        print(" AlphaChip_V2 설계·공정 데이터 : SQLite 적재와 원본 대조")
+        print(" AlphaChip_V2 설계·공정 데이터 : "
+              "SQLite 적재와 원본 대조")
         print("=" * 60)
         print(
             f"  적재 design_die {n_design:,}행 / "

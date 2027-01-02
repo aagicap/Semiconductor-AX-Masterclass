@@ -114,7 +114,7 @@ def insert_sql(table: str, columns: list[str]) -> str:
 
 
 def load_design(design_dir: Path = DESIGN_DIR) -> pd.DataFrame:
-    """3.3절 JSON 자산의 레코드를 통합 CSV 열 이름의 데이터프레임으로 모은다."""
+    """JSON 레코드를 통합 CSV 열 이름의 데이터프레임으로 모은다."""
     files = sorted(design_dir.glob("lot_*.json"))
     if not files:
         raise FileNotFoundError(f"설계 자산이 없다 : {design_dir}")
