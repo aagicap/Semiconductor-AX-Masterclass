@@ -14,4 +14,4 @@ LOG_DIR = DATA_DIR / "logs"
 PARSED_DIR = DATA_DIR / "parsed"
 PATTERN = "sta_*.log"
 
-THRESHOLD = 0.05  # 교육용 관찰 기준. 실제 규격이 아니다.
+THRESHOLD = 0.05  # 실습용 관찰 기준. 실제 규격이 아니다.
