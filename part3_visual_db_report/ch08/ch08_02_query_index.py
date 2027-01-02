@@ -106,14 +106,14 @@ def show_index(con: sqlite3.Connection) -> None:
     with con:
         con.execute(INDEX_SQL)
     after = plan(con, RANGE_SQL, RANGE_PARAMS)
-    print("[실행 계획] 질문 4의 조회")
+    print("[실행 계획 1] 질문 4의 조회")
     for label, text in [("만들기 전", before), ("만든 뒤", after)]:
         head, _, cond = text.partition(" (")
         print(f"  인덱스 {label}")
         print(f"    {head}")
         if cond:  # 인덱스로 좁힌 조건은 다음 줄에 적는다.
             print(f"    ({cond}")
-    print("[실행 계획] 인덱스를 만든 뒤, 조건 열이 1개일 때")
+    print("[실행 계획 2] 인덱스를 만든 뒤, 조건 열이 1개일 때")
     for column, operator, value in CONDITIONS:
         sql = f"SELECT * FROM process_die WHERE {column} {operator} ?"
         head = plan(con, sql, (value,)).partition(" (")[0]
